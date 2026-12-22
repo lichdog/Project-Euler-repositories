@@ -1,13 +1,13 @@
 # Project Euler Solutions
 
-Solutions to [Project Euler](https://projecteuler.net) problems 1–100, organized by language.
+Solutions to [Project Euler](https://projecteuler.net) problems 1–200, organized by language.
 
 ## Languages
 
-- **Python** — complete, problems 1–100 in [`python/`](python/). Each `problem_NNN.py` is self-contained, prints the answer, and carries a short summary and approach in its docstring. Data files live in `python/data/`.
+- **Python** — complete, problems 1–200 in [`python/`](python/). Each `problem_NNN.py` is self-contained, prints the answer, and carries a short summary and approach in its docstring. Data files live in `python/data/`.
 - Other languages can be added in parallel folders (e.g. `cpp/`, `rust/`) with the same problem numbering.
 
-All 100 answers were verified by running each script and checking the output against the accepted answer.
+All 200 answers were verified by running each script and checking the output against the accepted answer.
 
 | # | Title | Answer | Technique | Runtime (s) |
 |---|-------|--------|-----------|-------------|
@@ -111,3 +111,103 @@ All 100 answers were verified by running each script and checking the output aga
 | [98](python/problem_098.py) | Anagramic Squares | 18769 | anagram groups matched to square digit patterns | 0.11 |
 | [99](python/problem_099.py) | Largest Exponential | 709 | exponent times log(base) comparison | 0.04 |
 | [100](python/problem_100.py) | Arranged Probability | 756872327473 | Pell equation solution iteration | 0.03 |
+| [101](python/problem_101.py) | Optimum Polynomial | 37076114526 | for each k from 1 to 10, interpolate the first k values exactly with Lagrange… | 0.04 |
+| [102](python/problem_102.py) | Triangle Containment | 228 | the origin is inside exactly when the three edge cross products against the origin all… | 0.07 |
+| [103](python/problem_103.py) | Special Subset Sums: Optimum | 20313839404245 | depth-first search over increasing sets with sum at most 255, pruning on colliding… | 0.79 |
+| [104](python/problem_104.py) | Pandigital Fibonacci Ends | 329468 | iterate the tail modulo 10^9, filter candidates by the logarithmic leading digits, and… | 0.31 |
+| [105](python/problem_105.py) | Special Subset Sums: Testing | 73702 | a set is special when all subset sums are distinct and the smallest m+1 elements… | 0.06 |
+| [106](python/problem_106.py) | Special Subset Sums: Meta-testing | 21384 | assign each element to the first subset, the second, or neither | 0.11 |
+| [107](python/problem_107.py) | Minimal Network | 259679 | kruskal's algorithm gives the minimum spanning tree | 0.06 |
+| [108](python/problem_108.py) | Diophantine Reciprocals I | 180180 | the solution count is (d(n^2)+1)/2, so minimise n over nonincreasing prime-exponent… | 0.03 |
+| [109](python/problem_109.py) | Darts | 38182 | enumerate one to three darts with the last a double, treating the order of the earlier… | 0.04 |
+| [110](python/problem_110.py) | Diophantine Reciprocals II | 9350130049860600 | the solution count is (d(n^2)+1)/2, so minimise n over nonincreasing prime-exponent… | 0.13 |
+| [111](python/problem_111.py) | Primes with Runs | 612407567715 | try repetition counts from ten downwards, generate the placements of the other digits,… | 0.05 |
+| [112](python/problem_112.py) | Bouncy Numbers | 1587000 | scan upwards, classifying each number by whether its digits ever rise and ever fall,… | 0.66 |
+| [113](python/problem_113.py) | Non-bouncy Numbers | 51161058134250 | digit DP over one hundred positions tracking the last digit and whether the number can… | 0.04 |
+| [114](python/problem_114.py) | Counting Block Combinations I | 16475640049 | dynamic programming on row length: start with a grey square, or with a red block… | 0.03 |
+| [115](python/problem_115.py) | Counting Block Combinations II | 168 | extend the same length DP used for separated blocks until the count first exceeds one… | 0.03 |
+| [116](python/problem_116.py) | Red, Green or Blue Tiles | 20492570929 | for each tile length, DP over the row with grey squares and that tile, then subtract… | 0.03 |
+| [117](python/problem_117.py) | Red, Green, and Blue Tiles | 100808458960497 | dP over the row length, appending a grey square or a tile of length two, three, or four | 0.03 |
+| [118](python/problem_118.py) | Pandigital Prime Sets | 44680 | count primes for every digit mask by permuting its digits, then DP over masks, always… | 0.59 |
+| [119](python/problem_119.py) | Digit Power Sum | 248155780267521 | generate powers a^n below 10^18 for every possible digit sum a and keep those whose… | 0.03 |
+| [120](python/problem_120.py) | Square Remainders | 333082500 | the remainder is 2an for odd n (and 2 for even n), so the maximum is a(a-1) for odd a… | 0.03 |
+| [121](python/problem_121.py) | Disc Game Prize Fund | 2269 | dP for the polynomial whose coefficients weight each number of blue discs | 0.03 |
+| [122](python/problem_122.py) | Efficient Exponentiation | 1582 | for each k, iterative-deepening search over addition chains between the doubling lower… | 0.34 |
+| [123](python/problem_123.py) | Prime Square Remainders | 21035 | sieve primes in doubling ranges and evaluate the remainder directly with modular… | 0.30 |
+| [124](python/problem_124.py) | Ordered Radicals | 21417 | sieve the radicals by multiplying each prime into its multiples, then sort | 0.12 |
+| [125](python/problem_125.py) | Palindromic Sums | 2906969179 | for each starting square, accumulate further squares until the limit, collecting… | 0.12 |
+| [126](python/problem_126.py) | Cuboid Layers | 18522 | for sides x<=y<=z the layer sizes are quadratic in the layer number | 0.71 |
+| [127](python/problem_127.py) | abc-hits | 18407904 | sieve radicals, then for each c only try a in increasing radical order while rad(a)… | 1.28 |
+| [128](python/problem_128.py) | Hexagonal Tile Differences | 14516824220 | only the first and last tile of each ring can qualify | 0.05 |
+| [129](python/problem_129.py) | Repunit Divisibility | 1000023 | writing n=3^a*m with 3 not dividing m, the length is lcm(3^a, order of 10 modulo m),… | 0.03 |
+| [130](python/problem_130.py) | Composites with Prime Repunit Property | 149253 | sieve smallest prime factors, compute each repunit length as lcm(3^a, order of 10… | 0.08 |
+| [131](python/problem_131.py) | Prime Cube Partnership | 173 | the cube condition forces p to be a difference of consecutive cubes, 3k^2+3k+1 | 0.04 |
+| [132](python/problem_132.py) | Large Repunit Factors | 843296 | a prime other than 3 divides that repunit exactly when 10^(10^9) = 1 modulo p, and 3… | 0.06 |
+| [133](python/problem_133.py) | Repunit Nonfactors | 453647705 | such a prime divides one exactly when the order of 10 modulo p has no prime factors… | 0.10 |
+| [134](python/problem_134.py) | Prime Pair Connection | 18613426663617118 | for each pair solve the congruence for the multiplier using a modular inverse modulo… | 0.19 |
+| [135](python/problem_135.py) | Same Differences | 4989 | with middle term u and v=4d-u the value factors as n=uv with v<3u and u+v divisible by 4 | 0.49 |
+| [136](python/problem_136.py) | Singleton Difference | 2544559 | factorising as in the previous problem, a divisor count shows the unique cases are… | 0.26 |
+| [137](python/problem_137.py) | Fibonacci Golden Nuggets | 1120149658760 | rationality forces the input to be a ratio of consecutive Fibonacci numbers, and the… | 0.03 |
+| [138](python/problem_138.py) | Special Isosceles Triangles | 1118049290473932 | completing the square gives X^2-5Y^2=-4 with Y twice the equal side | 0.03 |
+| [139](python/problem_139.py) | Pythagorean Tiles | 10057761 | primitive examples have legs differing by 1 and come from the Pell equation u^2-2r^2=-1 | 0.03 |
+| [140](python/problem_140.py) | Modified Fibonacci Golden Nuggets | 5673835352990 | the discriminant condition becomes u^2-5m^2=44 with u=5n+7 | 0.03 |
+| [141](python/problem_141.py) | Square Progressive Numbers | 878454337159 | writing the geometric ratio as p/q in lowest terms forces n=p^3*q*s^2+q^2*s | 1.85 |
+| [142](python/problem_142.py) | Perfect Square Collection | 1006193 | pairs a>b of equal parity give x=(a^2+b^2)/2 and a candidate for y or z | 1.07 |
+| [143](python/problem_143.py) | Torricelli Triangles | 30758397 | pair distances p,q are compatible when p^2+pq+q^2 is a square, generated by (m^2-n^2,… | 0.57 |
+| [144](python/problem_144.py) | Laser Beam Reflections | 354 | reflect the direction vector in the ellipse normal at each hit and solve the quadratic… | 0.03 |
+| [145](python/problem_145.py) | Reversible Numbers | 608720 | for each length, enumerate the digit-pair sums and simulate the addition carries from… | 0.19 |
+| [146](python/problem_146.py) | Investigating a Prime Pattern | 676333270 | n must be a multiple of 10 | 0.42 |
+| [147](python/problem_147.py) | Rectangles in Cross-hatched Grids | 846910284 | upright rectangles choose two grid lines each way | 0.04 |
+| [148](python/problem_148.py) | Exploring Pascal's Triangle | 2129970655314432 | by Lucas's theorem a row count is the product of base-7 digits plus one | 0.03 |
+| [149](python/problem_149.py) | Maximum-sum Subsequence | 52852124 | generate the lagged-Fibonacci entries, then use prefix sums minus their running… | 3.25 |
+| [150](python/problem_150.py) | Sub-triangle Sums | -271248680 | generate entries with the linear congruential generator, pad rows with a huge value,… | 1.84 |
+| [151](python/problem_151.py) | A Preference for A5 | 0.464399 | exact dynamic programming over the counts of A2-A5 sheets, weighting each possible… | 0.05 |
+| [152](python/problem_152.py) | Sums of Square Reciprocals | 301 | eliminate denominators using p-adic constraints on the highest prime-power level, then… | 0.27 |
+| [153](python/problem_153.py) | Investigating Gaussian Integers | 17971254122360635 | group divisors by primitive direction | 1.40 |
+| [154](python/problem_154.py) | Exploring Pascal's Pyramid | 479742450 | convert divisibility to base-2 and base-5 digit-sum thresholds | 11.39 |
+| [155](python/problem_155.py) | Counting Capacitor Circuits | 3857447 | store only capacitances at most 1 (reciprocals supply the rest), encoded as small… | 8.17 |
+| [156](python/problem_156.py) | Counting Digits | 21295121502550 | evaluate digit counts by place value and recursively split decimal blocks whose… | 0.50 |
+| [157](python/problem_157.py) | Base-10 Diophantine Reciprocal | 53490 | write a and b with their gcd removed | 0.03 |
+| [158](python/problem_158.py) | Lexicographical Neighbours | 409511334375 | choose the letters, then use the Eulerian count 2^n - n - 1 for permutations of n… | 0.03 |
+| [159](python/problem_159.py) | Digital Root Sums of Factorisations | 14489159 | sieve-like dynamic programming in increasing order, splitting off a factor no larger… | 0.90 |
+| [160](python/problem_160.py) | Factorial Trailing Digits | 16576 | remove factors 2 and 5 recursively using periodicity modulo 100000, then multiply back… | 0.05 |
+| [161](python/problem_161.py) | Triominoes | 20574308184277971 | profile dynamic programming cell by cell, with a bitmask of upcoming occupied cells… | 0.64 |
+| [162](python/problem_162.py) | Hexadecimal Numbers | 3D58725572C62302 | digit dynamic programming over length and a three-bit mask recording which required… | 0.03 |
+| [163](python/problem_163.py) | Cross-hatched Triangles | 343047 | enumerate triples of drawn lines from the six direction families, keeping those whose… | 1.81 |
+| [164](python/problem_164.py) | Three Consecutive Digital Sum Limit | 378158756814587 | digit dynamic programming with the previous two digits as state | 0.04 |
+| [165](python/problem_165.py) | Intersections | 2868868 | test segment pairs in order of increasing minimum x with exact integer orientation… | 8.11 |
+| [166](python/problem_166.py) | Criss Cross | 7130034 | meet in the middle on the top two rows, aggregating by row sum, column sums and… | 4.11 |
+| [167](python/problem_167.py) | Investigating Ulam Sequences | 3916160068885 | after the second even term, odd membership follows an XOR recurrence | 1.35 |
+| [168](python/problem_168.py) | Number Rotations | 59206 | for each digit length, rotation ratio and last digit, solve the resulting linear… | 0.04 |
+| [169](python/problem_169.py) | Sums of Powers of Two | 178653872807 | memoised recurrence splitting on whether the lowest power is used, halving the number… | 0.03 |
+| [170](python/problem_170.py) | Pandigital Concatenating Products | 9857164023 | length counting restricts the multiplier to one or two digits | 12.62 |
+| [171](python/problem_171.py) | Square Sum of the Digital Squares | 142989277 | digit dynamic programming over 20 positions tracking count and sum modulo 10^9 for… | 0.08 |
+| [172](python/problem_172.py) | Few Repeated Digits | 227485267000992000 | count digit strings by choosing how many positions each digit occupies, then subtract… | 0.03 |
+| [173](python/problem_173.py) | Hollow Square Laminae I | 1572729 | parametrise by thickness and hole side | 0.03 |
+| [174](python/problem_174.py) | Hollow Square Laminae II | 209566 | lamina tile counts are four times a product of two unequal factors | 0.14 |
+| [175](python/problem_175.py) | Fractions and Sum of Powers of Two | 1,13717420,8 | consecutive values of f follow the Calkin-Wilf recurrence, so the Euclidean algorithm… | 0.03 |
+| [176](python/problem_176.py) | Common Cathetus Right-angled Triangles | 96818198400000 | for even leg 2m the triangle count is (d(m^2)-1)/2, so d(m^2) must be 95095 | 0.03 |
+| [177](python/problem_177.py) | Integer Angled Quadrilaterals | 129325 | fix the angle between the diagonals and three corner angles | 2.73 |
+| [178](python/problem_178.py) | Step Numbers | 126461847755 | dynamic programming over length, last digit and the set of digits used so far, summing… | 0.05 |
+| [179](python/problem_179.py) | Consecutive Positive Divisors | 986262 | with numpy, count for every n its divisors up to sqrt(n) by adding 1 to multiples of i… | 0.37 |
+| [180](python/problem_180.py) | Golden Triplets | 285196020571078987 | the defining expression factors with (x^n+y^n-z^n) as a factor, and Fermat's Last… | 0.16 |
+| [181](python/problem_181.py) | Grouping Two Different Coloured Objects | 83735848679360680 | unbounded knapsack over group types (i black, j white): for each type, extend existing… | 0.17 |
+| [182](python/problem_182.py) | RSA Encryption | 399788195976 | the unconcealed count for exponent e is (1+gcd(e-1,p-1))(1+gcd(e-1,q-1)) | 0.95 |
+| [183](python/problem_183.py) | Maximum Product of Parts | 48861552 | the optimal number of parts is the integer nearest N/e | 0.05 |
+| [184](python/problem_184.py) | Triangles Containing the Origin | 1725323624056 | group points by primitive direction and sweep angles to count, for each point, the… | 0.11 |
+| [185](python/problem_185.py) | Number Mind | 4640261571849533 | constraint propagation on digit domains stored as bitmasks: a guess whose forced hits… | 1.65 |
+| [186](python/problem_186.py) | Connectedness of a Network | 2325629 | generate the lagged-Fibonacci caller sequence and maintain connectivity with… | 2.81 |
+| [187](python/problem_187.py) | Semiprimes | 17427258 | sieve the primes up to 5*10^7 (odd entries only), then for each prime p up to 10^4… | 1.66 |
+| [188](python/problem_188.py) | Hyperexponentiation | 95962097 | reduce the exponent modulo Euler's totient at each level, adding the totient back… | 0.03 |
+| [189](python/problem_189.py) | Tri-colouring a Triangular Grid | 10834893628237824 | dynamic programming row by row keeping only the colours of the upward triangles,… | 0.91 |
+| [190](python/problem_190.py) | Maximising a Weighted Product | 371048281 | lagrange multipliers give x_i proportional to i, namely x_i = 2i/(m+1) under the sum… | 0.03 |
+| [191](python/problem_191.py) | Prize Strings | 1918080160 | dynamic programming over days, whether a late has been used, and the current run of… | 0.03 |
+| [192](python/problem_192.py) | Best Approximations | 57060635927998347 | generate continued-fraction convergents of sqrt(n) until the denominator would exceed… | 0.90 |
+| [193](python/problem_193.py) | Squarefree Numbers | 684465067343069 | use the Mobius summatory identity sum_i mu(i) * floor(2^50 / i^2) | 1.88 |
+| [194](python/problem_194.py) | Coloured Configurations | 61190912 | units glued along a vertical edge pass on only an ordered pair of distinct colours, so… | 0.06 |
+| [195](python/problem_195.py) | $60$-degree Triangle Inscribed Circles | 75085391 | primitive triangles are parametrised by coprime p<q with inradius sqrt(3)*p*q/2, or a… | 1.24 |
+| [196](python/problem_196.py) | Prime Triplets | 322303240771079935 | a prime belongs to a triplet exactly when it has two prime neighbours among its eight,… | 1.86 |
+| [197](python/problem_197.py) | A Recursively Defined Sequence | 1.710637717 | iterate the recurrence from u_0 = -1 until it settles into its two-cycle, then pick… | 0.03 |
+| [198](python/problem_198.py) | Ambiguous Numbers | 52374425 | ambiguous numbers are exactly midpoints of Farey neighbours a/b < c/d, with reduced… | 0.39 |
+| [199](python/problem_199.py) | Iterative Circle Packing | 0.00396087 | descartes' circle theorem gives the curvature of the circle inscribed in each… | 0.06 |
+| [200](python/problem_200.py) | Prime-proof Squbes | 229161792008 | generate squbes p^2*q^3 below a bound that is doubled until 200 qualifying values are… | 0.21 |
