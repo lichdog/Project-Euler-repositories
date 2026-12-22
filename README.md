@@ -1,13 +1,13 @@
 # Project Euler Solutions
 
-Solutions to [Project Euler](https://projecteuler.net) problems 1–200, organized by language.
+Solutions to [Project Euler](https://projecteuler.net) problems 1–300, organized by language.
 
 ## Languages
 
-- **Python** — complete, problems 1–200 in [`python/`](python/). Each `problem_NNN.py` is self-contained, prints the answer, and carries a short summary and approach in its docstring. Data files live in `python/data/`.
+- **Python** — complete, problems 1–300 in [`python/`](python/). Each `problem_NNN.py` is self-contained, prints the answer, and carries a short summary and approach in its docstring. Data files live in `python/data/`.
 - Other languages can be added in parallel folders (e.g. `cpp/`, `rust/`) with the same problem numbering.
 
-All 200 answers were verified by running each script and checking the output against the accepted answer.
+All 300 answers were verified by running each script and checking the output against the accepted answer.
 
 | # | Title | Answer | Technique | Runtime (s) |
 |---|-------|--------|-----------|-------------|
@@ -211,3 +211,103 @@ All 200 answers were verified by running each script and checking the output aga
 | [198](python/problem_198.py) | Ambiguous Numbers | 52374425 | ambiguous numbers are exactly midpoints of Farey neighbours a/b < c/d, with reduced… | 0.39 |
 | [199](python/problem_199.py) | Iterative Circle Packing | 0.00396087 | descartes' circle theorem gives the curvature of the circle inscribed in each… | 0.06 |
 | [200](python/problem_200.py) | Prime-proof Squbes | 229161792008 | generate squbes p^2*q^3 below a bound that is doubled until 200 qualifying values are… | 0.21 |
+| [201](python/problem_201.py) | Subsets with a Unique Sum | 115039000 | dynamic programming over subset size with two bitsets per size, recording sums seen… | 0.27 |
+| [202](python/problem_202.py) | Laserbeam | 1209002624 | unfolding the reflections turns a path into a straight line in the triangular lattice | 0.04 |
+| [203](python/problem_203.py) | Squarefree Binomial Coefficients | 34029210557338 | collect the distinct binomial coefficients with math | 0.11 |
+| [204](python/problem_204.py) | Generalised Hamming Numbers | 2944730 | depth-first generation over the primes up to 100 in nondecreasing order, pruning… | 1.37 |
+| [205](python/problem_205.py) | Dice Game | 0.5731441 | convolve the two dice-total distributions exactly with integer counts and divide the… | 0.04 |
+| [206](python/problem_206.py) | Concealed Square | 1389019170 | the root is a multiple of 10 ending in 30 or 70 | 1.08 |
+| [207](python/problem_207.py) | Integer Partition Equations | 44043947822 | writing x = 2^t, the equations are k = x(x - 1) for integers x >= 2, perfect exactly… | 0.03 |
+| [208](python/problem_208.py) | Robot Walks | 331951449665644800 | dynamic programming over heading and position written in the basis 1, z, z^2, z^3 of… | 8.08 |
+| [209](python/problem_209.py) | Circular Logic | 15964587728784 | the condition forbids ones at both ends of each edge of the functional graph on 64… | 0.03 |
+| [210](python/problem_210.py) | Obtuse Angled Triangles | 1598174770174689458 | obtuseness at O, at C, and at B gives three disjoint regions: x + y < 0, x + y > r/2,… | 13.37 |
+| [211](python/problem_211.py) | Divisor Square Sum | 1922364685 | sieve smallest prime factors, then compute sigma_2 for all n in doubling blocks from n… | 12.10 |
+| [212](python/problem_212.py) | Combined Volume of Cuboids | 328968937309 | sweep x through the cuboid start and end planes, maintaining a 2D grid of overlap… | 11.53 |
+| [213](python/problem_213.py) | Flea Circus | 330.721154 | track all 900 fleas' position distributions simultaneously as a numpy array, stepping… | 0.76 |
+| [214](python/problem_214.py) | Totient Chains | 1677366278943 | sieve smallest prime factors and compute phi for all values in doubling blocks from n… | 6.60 |
+| [215](python/problem_215.py) | Crack-free Walls | 806844323190414 | enumerate the row patterns as crack-position bitmasks | 0.48 |
+| [216](python/problem_216.py) | The Primality of $2n^2 - 1$ | 5437849 | a prime divisor p of 2n^2 - 1 must be 1 or 7 modulo 8, and then n lies in one of two… | 12.43 |
+| [217](python/problem_217.py) | Balanced Numbers | 6273134 | for each length, digit DP over the difference between the first-half and last-half… | 0.89 |
+| [218](python/problem_218.py) | Perfect Right-angled Triangles | 0 | a primitive triple has legs m^2 - n^2 and 2mn with m^2 + n^2 a perfect square, so (m,… | 0.08 |
+| [219](python/problem_219.py) | Skew-cost Coding | 64564225042 | grow the code by repeatedly expanding a cheapest leaf into children costing 1 and 4 more | 0.11 |
+| [220](python/problem_220.py) | Heighway Dragon | 139776,963904 | precompute for each order the step count, net displacement and net turn of the a- and… | 0.10 |
+| [221](python/problem_221.py) | Alexandrian Integers | 1884161251122450 | writing the signed triple as (a, -b, -c) with a, b, c positive gives (b - a)(c - a) =… | 4.37 |
+| [222](python/problem_222.py) | Sphere Packing | 1590933 | adjacent balls minimise axial separation when their centres sit on opposite sides of… | 16.24 |
+| [223](python/problem_223.py) | Almost Right-angled Triangles I | 61614848 | apart from a = 1, b = c, write d = c - b and e = c + b, so de = a^2 - 1, the perimeter… | 20.09 |
+| [224](python/problem_224.py) | Almost Right-angled Triangles II | 4137330 | write d = c - b and e = c + b, so de = a^2 + 1, the perimeter is a + e, and b >= a… | 12.12 |
+| [225](python/problem_225.py) | Tribonacci Non-divisors | 2009 | for each odd m, run the sequence modulo m until a term is 0 or the state (1, 1, 1)… | 2.17 |
+| [226](python/problem_226.py) | A Scoop of Blancmange | 0.11316017 | subdivide dyadic intervals | 0.08 |
+| [227](python/problem_227.py) | The Chase | 3780.618622 | only the circular separation of the dice matters | 0.10 |
+| [228](python/problem_228.py) | Minkowski Sums | 86226 | sides of a Minkowski sum correspond to distinct outward normal directions of the summands | 0.08 |
+| [229](python/problem_229.py) | Four Representations Using Squares | 11325263 | with zero allowed, the four representation conditions together say that in n = a*b^2… | 3.62 |
+| [230](python/problem_230.py) | Fibonacci Words | 850481152593119296 | build the word lengths, then locate each requested position by descending the… | 0.08 |
+| [231](python/problem_231.py) | Prime Factorisation of Binomial Coefficients | 7526965179680 | sieve the primes up to 20000000 and get each exponent in the binomial coefficient from… | 1.26 |
+| [232](python/problem_232.py) | The Race | 0.83648556 | dynamic programming over both scores | 0.15 |
+| [233](python/problem_233.py) | Lattice Points on a Circle | 271204031455541309 | substituting X=2x-N, Y=2y-N gives X^2+Y^2=2N^2, so the lattice point count is 4 times… | 1.11 |
+| [234](python/problem_234.py) | Semidivisible Numbers | 1259187438574927161 | between consecutive prime squares p^2 and q^2, a number is semidivisible when exactly… | 0.30 |
+| [235](python/problem_235.py) | An Arithmetic Geometric Sequence | 1.002322108633 | the sum is decreasing in r near the root, so bisect on [1, 1 | 0.27 |
+| [236](python/problem_236.py) | Luxury Hampers | 123/59 | write m=p/q in lowest terms | 0.41 |
+| [237](python/problem_237.py) | Tours on a $4 \times N$ Playing Board | 15836928 | plug dynamic programming across rows of width 4 | 0.09 |
+| [238](python/problem_238.py) | Infinite String Tour | 9922545104535661 | the generator s -> s^2 mod 20300713 is purely periodic, so the digit string repeats… | 8.43 |
+| [239](python/problem_239.py) | Twenty-two Foolish Primes | 0.001887854841 | exactly 22 displaced primes means exactly 3 primes are fixed | 0.17 |
+| [240](python/problem_240.py) | Top Dice | 7448717393364181966 | process face values from high to low, tracking dice used, dice taken into the top ten,… | 0.15 |
+| [241](python/problem_241.py) | Perfection Quotients | 482316491800641154 | write 2*sigma(n)=m*n with m odd | 1.68 |
+| [242](python/problem_242.py) | Odd Triplets | 997104142249036713 | writing n=4t+1 and k=4s+1, the count f(n,k) is odd exactly when C(t,s) is odd, and no… | 0.03 |
+| [243](python/problem_243.py) | Resilience | 892371480 | a minimal such d uses an initial segment of the primes, since replacing a prime factor… | 0.06 |
+| [244](python/problem_244.py) | Sliders | 96356848 | encode a state as a 16-bit mask of red tiles plus the hole position | 0.24 |
+| [245](python/problem_245.py) | Coresilience | 288084712410001 | writing the coresilience as 1/k forces n odd and squarefree, k even, and k below the… | 8.03 |
+| [246](python/problem_246.py) | Tangents to an Ellipse | 810834388 | translate to the ellipse centre with semi-axes a and b | 0.13 |
+| [247](python/problem_247.py) | Squares Under a Hyperbola | 782252 | a square at corner (x,y) has side solving (x+s)(y+s)=1 and spawns right and top… | 0.80 |
+| [248](python/problem_248.py) | Euler's Totient Function Equals 13! | 23507044290 | every prime divisor p of n satisfies p-1 dividing 13!, giving a short candidate list | 2.11 |
+| [249](python/problem_249.py) | Prime Subset Sums | 9275262564250418 | knapsack dynamic programming over subset sums with NumPy, reducing modulo 10^16 every… | 6.36 |
+| [250](python/problem_250.py) | $250250$ | 1425480602091519 | dynamic programming over residues mod 250 with NumPy, reducing modulo 10^16 every ten… | 17.20 |
+| [251](python/problem_251.py) | Cardano Triplets | 18946051 | cubing gives a=3m-1 and b^2*c=m^2*(8m-3) | 14.92 |
+| [252](python/problem_252.py) | Convex Holes | 104924.0 | fix the lowest vertex of the hole and sort the other points by polar | 5.77 |
+| [253](python/problem_253.py) | Tidying Up A | 11.492847 | dynamic programming over the multiset of empty gaps between placed | 47.65 |
+| [254](python/problem_254.py) | Sums of Digit Factorials | 8184523820510 | search over m=f(n) | 4.62 |
+| [255](python/problem_255.py) | Rounded Square Roots | 4.4474011180 | process whole intervals of n sharing the current guess, splitting | 8.35 |
+| [256](python/problem_256.py) | Tatami-Free Rooms | 85765680 | a room a by b (a<=b) is tatami-free exactly when b lies in one of | 26.21 |
+| [257](python/problem_257.py) | Angular Bisectors | 139012411 | with sides a<=b<=c the ratio is (a+b)(a+c)/(bc), so it is 2, 3 or 4 | 2.91 |
+| [258](python/problem_258.py) | A Lagged Fibonacci Sequence | 12747994 | binary exponentiation of polynomials modulo x^2000-x-1 gives the | 0.61 |
+| [259](python/problem_259.py) | Reachable Numbers | 20101196798 | interval dynamic programming over digit substrings, storing every | 17.10 |
+| [260](python/problem_260.py) | Stone Game | 167542057 | process configurations by their largest pile | 1.80 |
+| [261](python/problem_261.py) | Pivotal Square Sums | 238890850232021 | the defining equation reduces to k=m(s+1)+sqrt(m(m+1)s(s+1)) with | 1.95 |
+| [262](python/problem_262.py) | Mountain Range | 2531.205 | the bottleneck elevation is the maximum height on the west boundary | 0.71 |
+| [263](python/problem_263.py) | An Engineers' Dream Come True | 2039506520 | a segmented odd-only sieve finds blocks where n-9, n-3, n+3 and n+9 | 3.46 |
+| [264](python/problem_264.py) | Triangle Centres | 2816417.1055 | distinguish one vertex a | 1.18 |
+| [265](python/problem_265.py) | Binary Circles | 209110240768 | depth-first construction of the 32-bit circle starting with five | 0.22 |
+| [266](python/problem_266.py) | Pseudo Square Root | 1096883702440585 | meet in the middle over the 42 primes: enumerate subset products of | 4.44 |
+| [267](python/problem_267.py) | Billionaire | 0.000000000059 | with h heads the best fixed betting fraction gives capital | 0.04 |
+| [268](python/problem_268.py) | At Least Four Distinct Prime Factors Less Than 100 | 785478606870985 | inclusion-exclusion over subsets of the 25 primes below 100, using | 0.48 |
+| [269](python/problem_269.py) | Polynomials with at Least One Integer Root | 1311109198529286 | a root can only be 0 or -t for t=1 | 0.88 |
+| [270](python/problem_270.py) | Cutting Squares | 39811424 | maximal cut sets are triangulations of the convex 4N-gon avoiding | 0.03 |
+| [271](python/problem_271.py) | Modular Cubes, Part 1 | 4617456485273129588 | factor the modulus, find cube roots of 1 modulo each prime factor, | 0.03 |
+| [272](python/problem_272.py) | Modular Cubes, Part 2 | 8495585919506151122 | the total number of cube roots is 3^s, where s counts distinct prime | 7.73 |
+| [273](python/problem_273.py) | Sum of Squares | 2032447591196869022 | for each prime p=1 mod 4 below 150 write p as a Gaussian integer | 1.00 |
+| [274](python/problem_274.py) | Divisibility Multipliers | 1601912348822 | the multiplier for p must satisfy 10*m=1 modulo p, so it is the | 0.72 |
+| [275](python/problem_275.py) | Balanced Sculptures | 15030564 | after shifting down, count connected 18-cell polyominoes in the | 127.45 |
+| [276](python/problem_276.py) | Primitive Triangles | 5777137137739632912 | alcuin's formula summed in closed form counts all triangles up to a perimeter | 0.35 |
+| [277](python/problem_277.py) | A Modified Collatz Sequence | 1125977393124310 | lift a residue class modulo successive powers of three, tracking the current term and… | 0.03 |
+| [278](python/problem_278.py) | Linear Combinations of Semiprimes | 1228215747273908452 | for primes p<q<r the Frobenius number of pq, pr, qr is 2pqr-pq-pr-qr | 0.06 |
+| [279](python/problem_279.py) | Triangles with Integral Sides and an Integral Angle | 416577688 | by Niven's theorem such an angle is 60, 90 or 120 degrees | 3.57 |
+| [280](python/problem_280.py) | Ant and Seeds | 430.088247 | a phase is fixed by which bottom seeds remain and which top squares are filled | 0.27 |
+| [281](python/problem_281.py) | Pizza Toppings | 1485776387445623 | burnside's lemma over rotations gives a divisor sum involving Euler's totient and… | 0.06 |
+| [282](python/problem_282.py) | The Ackermann Function | 1098988351 | a(4,4)+3 is a power tower of 2s of height seven, and A(5,5), A(6,6) are towers of… | 0.03 |
+| [283](python/problem_283.py) | Integer Sided Triangles with Integral Area/perimeter Ratio | 28038042525570324 | with inradius r = 2k and tangent lengths x <= y <= z, the condition is xyz = r^2(x+y+z) | 35.62 |
+| [284](python/problem_284.py) | Steady Squares | 5a411d7b | steady squares are idempotents modulo 14^n | 0.18 |
+| [285](python/problem_285.py) | Pythagorean Odds | 157055.80999 | each round's score probability is the area of an annulus clipped to a square, divided by k | 0.21 |
+| [286](python/problem_286.py) | Scoring Probabilities | 52.6494571953 | a knapsack-style dynamic program gives the score distribution for any q | 0.06 |
+| [287](python/problem_287.py) | Quadtree Encoding (a Simple Compression Algorithm) | 313135496 | the bit count is 7I+2 where I is the number of mixed blocks | 4.12 |
+| [288](python/problem_288.py) | An Enormous Factorial | 605857431263981935 | legendre's formula turns the exponent into a digit-weighted sum of repunits | 1.93 |
+| [289](python/problem_289.py) | Eulerian Cycles | 6567944538 | at each lattice point the incident arcs must be paired non-crossingly | 0.66 |
+| [290](python/problem_290.py) | Digital Signature | 20444710234716473 | digit dynamic programming from the least significant digit, tracking the… | 0.33 |
+| [291](python/problem_291.py) | Panaitopol Primes | 4037525 | such a prime must be n^2+(n+1)^2, so the values 2n^2+2n+1 are sieved directly: a prime… | 5.78 |
+| [292](python/problem_292.py) | Pythagorean Polygons | 3600060866 | edge directions split into an upper and a lower chain with equal vector sum | 0.51 |
+| [293](python/problem_293.py) | Pseudo-Fortunate Numbers | 2209 | admissible numbers are generated by extending prime exponents in order | 0.20 |
+| [294](python/problem_294.py) | Sum of Digits - Experience #23 | 789184709 | segment tables indexed by digit sum and residue are combined by convolution, packed… | 0.62 |
+| [295](python/problem_295.py) | Lenticular Holes | 4884650818 | a hole's chord joins lattice points differing by odd coprime (a, b) | 2.58 |
+| [296](python/problem_296.py) | Angular Bisector and Tangent | 1137208419 | the segment length is ac/(a+b) | 2.00 |
+| [297](python/problem_297.py) | Zeckendorf Representation | 2252639041804718029 | precompute the summatory function at Fibonacci numbers by splitting at the largest… | 0.03 |
+| [298](python/problem_298.py) | Selective Amnesia | 1.76882294 | dynamic programming over canonical states of the two ordered memories, relabelling… | 0.78 |
+| [299](python/problem_299.py) | Three Similar Triangles | 549936643 | similarity forces one of two families, an incentre family built from Pythagorean… | 3.46 |
+| [300](python/problem_300.py) | Protein Folding | 8.0540771484375 | enumerate self-avoiding walks up to symmetry, keep the maximal contact maps, and score… | 2.23 |
