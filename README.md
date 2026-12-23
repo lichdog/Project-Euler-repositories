@@ -1,13 +1,13 @@
 # Project Euler Solutions
 
-Solutions to [Project Euler](https://projecteuler.net) problems 1–500, organized by language.
+Solutions to [Project Euler](https://projecteuler.net) problems 1–1024, organized by language.
 
 ## Languages
 
-- **Python** — complete, problems 1–500 in [`python/`](python/). Each `problem_NNN.py` is self-contained, prints the answer, and carries a short summary and approach in its docstring. Data files live in `python/data/`.
+- **Python** — problems 1–1024 in [`python/`](python/). Each `problem_NNN.py` is self-contained, prints the answer, and carries a short summary and approach in its docstring. Data files live in `python/data/`.
 - Other languages can be added in parallel folders (e.g. `cpp/`, `rust/`) with the same problem numbering.
 
-All answers were verified by running each script and checking the output against the accepted answer, except problems marked (unverified) in the table.
+Answers were verified by running each script and checking against statement examples and/or independent cross-checks, except problems marked (unverified), (conflict) or UNSOLVED in the table. Site submission is in progress separately.
 
 | # | Title | Answer | Technique | Runtime (s) |
 |---|-------|--------|-----------|-------------|
@@ -504,10 +504,534 @@ All answers were verified by running each script and checking the output against
 | [491](python/problem_491.py) | Double Pandigital Number Divisible by 11 | 194505988824000 | digit-position DP with multinomial weights | 0.10 |
 | [492](python/problem_492.py) | Exploding Sequence | 242586962923928 | norm-one element in F_p[sqrt(13)], segmented sieve | 18.70 |
 | [493](python/problem_493.py) | Under the Rainbow | 6.818741802 | linearity of expectation, exact fraction rounding | 0.21 |
-| [494](python/problem_494.py) | Collatz Prefix Families | 2880067194446832666 | Fibonacci limiting patterns plus reverse-tree enumeration of order flips (unverified) | 1104.30 |
+| [494](python/problem_494.py) | Collatz Prefix Families | 2880067194446832666 | Fibonacci limiting patterns plus reverse-tree flip enumeration with rigorous prune | 1104.30 |
 | [495](python/problem_495.py) | Writing n as the Product of k Distinct Positive Integers | 789107601 | inclusion-exclusion over equal factors, partition generating functions | 25.70 |
 | [496](python/problem_496.py) | Incenter and Circumcenter of Triangle | 2042473533769142717 | parametrisation a=guv, quotient intervals and inclusion-exclusion | 8.70 |
 | [497](python/problem_497.py) | Drunken Tower of Hanoi | 684901360 | random-walk hitting times, Hanoi recursion, linear recurrence via Berlekamp-Massey/CRT | 3.70 |
 | [498](python/problem_498.py) | Remainder of Polynomial Division | 472294837 | binomial coefficient simplification, Lucas theorem | 0.12 |
 | [499](python/problem_499.py) | St. Petersburg Lottery | 0.8660312 | exponential martingale root, high-precision bisection | 13.30 |
 | [500](python/problem_500.py) | Problem 500!!! | 35407281 | greedy prime-power multipliers with a heap | 6.40 |
+| [501](python/problem_501.py) | Eight Divisors | 197912312715 | divisor-form decomposition, Min_25 prime counting | 19.80 |
+| [502](python/problem_502.py) | Counting Castles | 12546083 | column-height profile DP, transfer-matrix exponentiation, interpolation | 535.40 |
+| [503](python/problem_503.py) | Compromise or Persist | 3.8694550145 | backward optimal-stopping scan by rank threshold, long double | 80.20 |
+| [504](python/problem_504.py) | Square on the Inside | 694687 | Pick's theorem, NumPy broadcasting over quadruples | 22.80 |
+| [505](python/problem_505.py) | Bidirectional Recurrence | 714591308667615832 | min/max game transformation, alpha-beta aspiration search with interval bound pruning, compiled helper | 665.30 |
+| [506](python/problem_506.py) | Clock Sequence | 18934502 | period-15 affine blocks, geometric-series summation | 0.70 |
+| [507](python/problem_507.py) | Shortest Lattice Vector | 316558047002627270 | Gauss lattice reduction, coefficient search in [-2,2], compiled helper | 110.30 |
+| [508](python/problem_508.py) | Integers in Base i-1 | 891874596 | two-step division recursion over rectangles with memoisation | 0.80 |
+| [509](python/problem_509.py) | Divisor Nim | 151725678 | Grundy number v2(m), Walsh-Hadamard transform over Grundy buckets | 0.80 |
+| [510](python/problem_510.py) | Tangent Circles | 315306518862563689 | Descartes parametrisation by coprime a<=b, closed-form sum over scale | 0.90 |
+| [511](python/problem_511.py) | Sequences with Nice Divisibility Properties | 935247012 | cyclic group-ring exponentiation, exact convolution via three NTT primes and CRT | 10.60 |
+| [512](python/problem_512.py) | Sums of Totients of Powers | 50660591862310323 | parity simplification to odd totient sum, Du Jiao sieve | 27.40 |
+| [513](python/problem_513.py) | Integral Median | 2925619196 | median equation transformed to coprime tuple counting, prefix counts and inclusion-exclusion, compiled helper | 44.70 |
+| [514](python/problem_514.py) | Geoboard Shapes | 8986.86698 | shoelace expectation over directed boundary edges, primitive-direction grouping | 175.80 |
+| [515](python/problem_515.py) | Dissonant Numbers | 2422639000800 | closed form 1/(k-1) modulo p, segmented sieve | 0.50 |
+| [516](python/problem_516.py) | 5-smooth Totients | 939087315 | enumeration of smooth part and candidate prime subsets with pruning | 3.80 |
+| [517](python/problem_517.py) | A Real Recursion | 581468882 | binomial-sum formula, factorial sweep modulo 1000000007 | 7.60 |
+| [518](python/problem_518.py) | Prime Triples and Geometric Sequences | 100315739184392 | squarefree parametrisation B^2=AC, prime sieve to 10^8 | 26.90 |
+| [519](python/problem_519.py) | Tricoloured Coin Fountains | 804739330 | column-height encoding, DP over coins and height with colouring count | 8.60 |
+| [520](python/problem_520.py) | Simbers | 238413705 | exponential generating functions, Laurent expansion in e^x, geometric sums | 1.70 |
+| [521](python/problem_521.py) | Smallest Prime Factor | 892846337 | Min_25 sieve for rough-number counts and prime sums | 15.00 |
+| [522](python/problem_522.py) | Hilbert's Blackout | 96772715 | functional-digraph rewiring count, closed-form O(n) modular sum | 47.10 |
+| [523](python/problem_523.py) | First Sort I | 37125450.44 | insertion-cost expectation summed exactly with fractions | 0.20 |
+| [524](python/problem_524.py) | First Sort II | 2432925835413407847 | reduction R(2k)=R(k), local search plus subset-sum optimality certificate | 610.40 |
+| [525](python/problem_525.py) | Rolling Ellipse | 44.69921807 | centre-curve integral, trapezoidal rule on smooth periodic integrand | 1.30 |
+| [526](python/problem_526.py) | Largest Prime Factors of Consecutive Numbers | 49601160286750947 | cofactor-pattern residue bound, segmented sieve over prime quotients in two pattern classes, multiprocessing | 188.00 |
+| [527](python/problem_527.py) | Randomized Binary Search | 11.92412011 | closed-form expected randomized search depth, Euler-Maclaurin harmonic number in Decimal | 0.70 |
+| [528](python/problem_528.py) | Constrained Sums | 779027989 | inclusion-exclusion over upper bounds, polynomial binomial evaluation modulo 1e9+7 | 0.20 |
+| [529](python/problem_529.py) | 10-substrings | 23624465 | digit automaton with suffix-sum/uncovered-suffix state, DFA minimisation, Berlekamp-Massey, linear-recurrence exponentiation | 18.00 |
+| [530](python/problem_530.py) | GCD of Divisors | 207366437157977206 | identity F(N)=sum phi(t) D(N/t^2), segmented totient, divisor summatory | 13.70 |
+| [531](python/problem_531.py) | Chinese Leftovers | 4515432351156203105 | totient sieve plus non-coprime CRT over all pairs | 13.40 |
+| [532](python/problem_532.py) | Nanobots on Geodesics | 827306.56 | symmetry reduction to one-dimensional integral, Gauss-Legendre quadrature | 0.10 |
+| [533](python/problem_533.py) | Minimum Values of the Carmichael Function | 789453601 | maximal k for each Carmichael bound by prime-power construction, NumPy log sieve, exact comparison of top candidates | 8.70 |
+| [534](python/problem_534.py) | Weak Queens | 11726115562784664 | NumPy DP over last w columns with reflection symmetry, summed over weakness factors | 75.00 |
+| [535](python/problem_535.py) | Fractal Sequence | 611778217 | block structure recursion reducing n to about (3n/2)^(2/3), precomputed base sequence | 4.40 |
+| [536](python/problem_536.py) | Modulo Power Identity | 2926113478714069 | squarefree characterisation p-1 | m+2, DFS over prime factors with lcm/residue-class pruning | 90.00 |
+| [537](python/problem_537.py) | Counting Tuples | 779429131 | prime-gap generating function, formal power-series log/exp with NTT | 4.20 |
+| [538](python/problem_538.py) | Maximum Quadrilaterals | 22472871503401097 | incremental Brahmagupta area search with AM-GM bound pruning candidate prefixes | 7.70 |
+| [539](python/problem_539.py) | Odd Elimination | 426334056 | coupled survivor-offset recurrences and prefix sums | 0.10 |
+| [540](python/problem_540.py) | Counting Primitive Pythagorean Triples | 500000000002845 | Mobius inversion over odd d, segmented Mobius sieve, opposite-parity lattice count | 21.80 |
+| [541](python/problem_541.py) | Divisibility of Harmonic Number Denominators | 4580726482872451 | p-adic harmonic tree search with block-sum expansions in powers of p | 0.30 |
+| [542](python/problem_542.py) | Geometric Progression with Maximum Sum | 697586734240314852 | candidate envelope q*Delta(a,p) at thresholds q*a^p, reference-ratio pruning of non-record candidates | 5.90 |
+| [543](python/problem_543.py) | Prime-Sum Numbers | 199007746081234640 | Goldbach reduction by number of primes, Lehmer prime counting | 0.20 |
+| [544](python/problem_544.py) | Chromatic Conundrum | 605697246 | plug DP over frontier partitions counting independent-set partitions, falling-factorial colour sum | 6.60 |
+| [545](python/problem_545.py) | Faulhaber's Formulas | 921107572 | von Staudt-Clausen denominator characterisation, sieve over multiples of 308 | 7.70 |
+| [546](python/problem_546.py) | The Floor's Revenge | 215656873 | moment recursion M_p(n) via Faulhaber polynomials, grouping by floor(i/k) | 1.00 |
+| [547](python/problem_547.py) | Distance of Random Points Within Hollow Square Laminae | 1548471.7462 | inclusion-exclusion rectangle distance integrals with closed-form antiderivatives, vectorised over shapes | 6.10 |
+| [548](python/problem_548.py) | Gozinta Chains | 12144044603581280 | exponent-pattern enumeration, chain-count inclusion-exclusion, Miller-Rabin/Pollard Rho factorisation | 3.00 |
+| [549](python/problem_549.py) | Divisibility of Factorials | 476001479068717 | segmented NumPy factorisation, prime-power factorial valuation maxima | 9.80 |
+| [550](python/problem_550.py) | Divisor Game | 26827181 | Grundy numbers by total prime factor count, segmented Omega sieve, Walsh-Hadamard xor counting | 1.10 |
+| [551](python/problem_551.py) | Sum of Digits Sequence | 73597483551591773 | memoised decimal-block exit transitions | 0.13 |
+| [552](python/problem_552.py) | Chinese Leftovers II | 326227335 | iterative CRT extension maintaining residues modulo larger primes, embedded C | 3.08 |
+| [553](python/problem_553.py) | Power Sets of Power Sets | 57717170 | exponential generating functions, component series log, NumPy split dot products modulo 1,000,000,007 | 4.84 |
+| [554](python/problem_554.py) | Centaurs on a Chess Board | 89539872 | closed form 8*binom(2n,n)-3n^2-2n-7, Lucas theorem, segmented factorial products | 1.87 |
+| [555](python/problem_555.py) | McCarthy 91 Function | 208517717451208352 | fixed-point intervals collapsed to a divisor sum | 0.27 |
+| [556](python/problem_556.py) | Squarefree Gaussian Integers | 52126939292957 | Mobius inversion over Gaussian integers with lattice-point counts | 6.70 |
+| [557](python/problem_557.py) | Cutting Triangles | 2699929328 | reciprocal-sum denominator pairs bucketed by reduced numerator, embedded C | 9.10 |
+| [558](python/problem_558.py) | Irrational Base | 226754889 | greedy representation in 160-bit fixed point, mpmath powers, embedded C | 4.91 |
+| [559](python/problem_559.py) | Permuted Matrices | 684724920 | inclusion-exclusion over block-boundary ascents, DP over block multiples, embedded C | 3.37 |
+| [560](python/problem_560.py) | Coprime Nim | 994345168 | Grundy numbers from smallest prime factor, Walsh-Hadamard transform | 4.01 |
+| [561](python/problem_561.py) | Divisor Pairs | 452480999988235494 | LTE valuation of divisor-pair counts, summatory v2 | 0.04 |
+| [562](python/problem_562.py) | Maximal Perimeter | 51208732914368 | empty lattice triangle, near-antipodal boundary endpoint search by deficit | 1.01 |
+| [563](python/problem_563.py) | Robot Welders | 27186308211734760 | 23-smooth exponent-vector enumeration, meet-in-the-middle divisor variant counting, pruning | 27.42 |
+| [564](python/problem_564.py) | Maximal Polygons | 12363.698850 | side-length partition types with multinomial weights, cyclic polygon circumradius, embedded C | 2.95 |
+| [565](python/problem_565.py) | Divisibility of Sum of Divisors | 2992480851924313898 | prime-power order condition modulo 2017, segmented marking in embedded C | 5.88 |
+| [566](python/problem_566.py) | Cake Icing Puzzle | 329569369413585 | interval-exchange component decomposition with Rauzy induction and orbit-parity periods; finite permutation cycles with KMP/CRT for square c, embedded C | 4.56 |
+| [567](python/problem_567.py) | Reciprocal Games I | 75.44817535 | closed form with harmonic numbers and Euler-Maclaurin | 0.15 |
+| [568](python/problem_568.py) | Reciprocal Games II | 4228020 | exact difference H_n/2^n, high-precision logarithm for leading digits | 0.14 |
+| [569](python/problem_569.py) | Prime Mountain Range | 21025060 | record-minimum slopes scanning backwards with exact early-stop bound, embedded C | 3.89 |
+| [570](python/problem_570.py) | Snowflakes | 271197444 | closed forms for layer counts, gcd reduction to gcd(A,6(7n+3)), embedded C | 5.43 |
+| [571](python/problem_571.py) | Super Pandigital Numbers | 56603825085986 | increasing base-12 permutation search, base-11 mask table, embedded C | 5.28 |
+| [572](python/problem_572.py) | Idempotent Matrices | 19737656 | rank-one idempotents uv^T with u.v=1, rank-two complements, coordinate-type counting | 0.18 |
+| [573](python/problem_573.py) | Unfair Race | 1252.9809 | ballot-formula binomial probabilities summed by log-ratio recurrence with NumPy | 0.41 |
+| [574](python/problem_574.py) | Verifying Primes | 5780447552057000454 | smallest prime q with q^2>p, prime-side partition into linear congruences, embedded C | 0.92 |
+| [575](python/problem_575.py) | Wandering Robots | 0.000989640561 | stationary distributions proportional to degree+1 and degree, exact Fraction/Decimal | 0.06 |
+| [576](python/problem_576.py) | Irrational Jumps | 344457.5871 | sweep gap position over landing-interval endpoints, lazy heaps per prime (embedded C++) | 158.80 |
+| [577](python/problem_577.py) | Counting Hexagons | 265695031399260211 | closed-form hexagon count summed as a binomial identity | 0.98 |
+| [578](python/problem_578.py) | Integers with Decreasing Prime Powers | 9219696799346 | memoised prime/exponent recursion, Min_25 prime counts, squarefree-tail DP (embedded C++) | 626.30 |
+| [579](python/problem_579.py) | Lattice Points in Lattice Cubes | 497202516 | primitive-quaternion rotation frames with orbit weights, modular summation | 16.58 |
+| [580](python/problem_580.py) | Squarefree Hilbert Numbers | 2327213148095366 | squarefree-kernel characterisation and Moebius inversion (embedded C) | 30.29 |
+| [581](python/problem_581.py) | 47-smooth Triangular Numbers | 2227616372734 | generate 47-smooth numbers to 10^15, radix sort, scan consecutive pairs (embedded C) | 130.82 |
+| [582](python/problem_582.py) | Nearly Isosceles 120 Degree Triangles | 19903 | Pell-type equation X^2-3Y^2=d^2, seed enumeration and unit-orbit walks | 0.32 |
+| [583](python/problem_583.py) | Heron Envelopes | 1174137929000 | common-leg Pythagorean triples via factor pairs of X^2 (embedded C) | 38.67 |
+| [584](python/problem_584.py) | Birthday Problem Revisited | 32.83822408 | occupancy-profile DP for survival probabilities, OpenMP (embedded C) | 16.14 |
+| [585](python/problem_585.py) | Nested Square Roots | 17714439395932 | denesting classification by squarefree kernels, totient sums and collision inclusion-exclusion (embedded C) | 37.09 |
+| [586](python/problem_586.py) | Binary Quadratic Form | 82490213 | representation formula via split/inert primes, exponent-pattern enumeration | 78.88 |
+| [587](python/problem_587.py) | Concave Triangle | 2240 | closed-form circular-segment area and binary search | 0.19 |
+| [588](python/problem_588.py) | Quintinomial Coefficients | 11651930052 | mod-2 carry-parity DP over binary expansion of k | 0.23 |
+| [589](python/problem_589.py) | Poohsticks Marathon | 131776959.25 | Markov states for emergence gaps, Gaussian elimination with OpenMP (embedded C) | 19.39 |
+| [590](python/problem_590.py) | Sets with a Given Least Common Multiple | 834171904 | inclusion-exclusion over prime-exponent categories, CRT modulo 512 and 5^9 (embedded C) | 12.82 |
+| [591](python/problem_591.py) | Best Approximations by Quadratic Integers | 526007984625966 | exact integer Gauss lattice reduction plus dual-basis candidate enumeration, Decimal scoring | 0.61 |
+| [592](python/problem_592.py) | Factorial Trailing Digits 2 | 13415DF2BE9C | odd part of factorial modulo 2^48 via block prefix products/inverses (NumPy) | 13.27 |
+| [593](python/problem_593.py) | Fleeting Medians | 96632320042.0 | sieve first 10^7 primes, vectorised modular powers, sliding-window median frequencies (embedded C) | 92.02 |
+| [594](python/problem_594.py) | Rhombus Tilings | 47067598 | strip-crossing poset DP over current strip order and minimal-crossing set (embedded C++) | 70.75 |
+| [595](python/problem_595.py) | Incremental Random Sort | 54.17529329 | bundle-count Markov chain, inclusion-exclusion merge distribution, exact Fractions | 3.05 |
+| [596](python/problem_596.py) | Number of Lattice Points in a Hyperball | 734582049 | Jacobi four-square theorem reduced to divisor summatory with quotient grouping (NumPy) | 155.22 |
+| [597](python/problem_597.py) | Torpids | 0.5001817828 | recursion on minimum-slowness boat as barrier, expected permutation sign | 0.41 |
+| [598](python/problem_598.py) | Split Divisibilities | 543194779059 | divisor-count ratio DP over small prime exponents matched against large-exponent halves | 5.81 |
+| [599](python/problem_599.py) | Distinct Colourings of a Rubik's Cube | 12395526079546335 | Burnside over corner permutations/twists, roots-of-unity filter, Stirling numbers of first kind | 0.79 |
+| [600](python/problem_600.py) | Integer Sided Equiangular Hexagons | 2668608479740672 | closure equations for side lengths plus Burnside for dihedral group D6 | 1.21 |
+| [601](python/problem_601.py) | Divisibility Streaks | 1617243 | lcm multiples counting streaks | 0.43 |
+| [602](python/problem_602.py) | Product of Head Counts | 269496760 | finite alternating binomial sum from (1-p)^(n+1) sum t^n p^t (embedded C) | 8.28 |
+| [603](python/problem_603.py) | Substring Sums of Prime Concatenations | 879476477 | digit-position contribution aggregates and geometric sums over repeats (embedded C) | 9.01 |
+| [604](python/problem_604.py) | Convex Path in Square | 1398582231101 | primitive step vectors taken by increasing a+b, phi sieve for level counts | 7.20 |
+| [605](python/problem_605.py) | Pairwise Coin-Tossing Game | 59992576 | round-winner probabilities summed as geometric series, reduction by prime valuations | 0.70 |
+| [606](python/problem_606.py) | Gozinta Chains II | 158452775 | exponent pattern (3,3) only, Min_25 prime cube sums (embedded C) | 29.18 |
+| [607](python/problem_607.py) | Marsh Crossing | 13.1265108586 | Snell's law across parallel strips, Decimal bisection | 0.41 |
+| [608](python/problem_608.py) | Divisor Sums | 439689828 | multiplicative summatory recursion on smallest prime factor with Min_25 prime counts (embedded C, OpenMP) | 38.50 |
+| [609](python/problem_609.py) | π Sequences | 172023848 | grouping starts by pi(u0), vectorised pi-chain prefixes with numpy | 54.82 |
+| [610](python/problem_610.py) | Roman Numerals II | 319.30207833 | exact fraction DP on Roman numeral trie plus geometric M stage | 0.89 |
+| [611](python/problem_611.py) | Hallway of Square Steps | 49283233900 | sum-of-two-squares parity characterisation, Min_25 prime counts 1 mod 4 (embedded C) | 33.18 |
+| [612](python/problem_612.py) | Friend Numbers | 819963842 | digit-mask DP and disjoint-mask pair subtraction | 1.61 |
+| [613](python/problem_613.py) | Pythagorean Ant | 0.3916721504 | average subtended angle, analytic inner integral plus mpmath quadrature | 2.50 |
+| [614](python/problem_614.py) | Special Partitions 2 | 130694090 | theta-series identity giving square-offset recurrence, OpenMP by residue class (embedded C) | 125.71 |
+| [615](python/problem_615.py) | The Millionth Number with at Least One Million Prime Factors | 108424772 | ratio-to-2^K counting by prime-factor multiplicity, exact candidate enumeration in a bracket | 8.51 |
+| [616](python/problem_616.py) | Creative Numbers | 310884668312456458 | perfect powers excluding p^q (p,q prime) and 16, direct enumeration | 7.89 |
+| [617](python/problem_617.py) | Mirror Power Sequence | 1001133757 | one-mirror cycles n=x+x^E plus seed predecessor trees | 27.67 |
+| [618](python/problem_618.py) | Numbers with a Given Prime Factor Sum | 634212216 | generating function product over primes, knapsack DP modulo 10^9 (embedded C) | 3.11 |
+| [619](python/problem_619.py) | Square Subsets | 857810883 | GF(2) kernel via unique-prime peeling and sparse minimum-degree Gaussian elimination | 28.51 |
+| [620](python/problem_620.py) | Planetary Gears | 1470337306 | meshing phase condition reduced to integer angle expression, floor sum over triples (embedded C) | 3.08 |
+| [621](python/problem_621.py) | Expressing an Integer as the Sum of Triangular Numbers | 11429712 | Gauss/Hurwitz class number formula, reduced forms by segmented factoring (embedded C) | 2.73 |
+| [622](python/problem_622.py) | Riffle Shuffles | 3010983666182123972 | multiplicative order of 2 modulo n-1, divisors of 2^60-1 via Pollard rho | 0.17 |
+| [623](python/problem_623.py) | Lambda Count | 3679796 | de Bruijn DP over available binders with application convolution (embedded C) | 3.72 |
+| [624](python/problem_624.py) | Two Heads Are Better Than One | 984524441 | Fibonacci waiting-time probabilities, Binet geometric series in quadratic extension | 0.30 |
+| [625](python/problem_625.py) | Gcd Sum | 551614306 | Du Jiao summatory totient with grouped gcd sum (embedded C) | 21.41 |
+| [626](python/problem_626.py) | Counting Binary Matrices | 695577663 | Burnside's lemma over row/column cycle types with flip-parity counting | 4.22 |
+| [627](python/problem_627.py) | Counting Products | 220196142 | Ehrhart polynomial interpolation from exponent-vector DP values | 13.47 |
+| [628](python/problem_628.py) | Open Chess Positions | 210286684 | Reachable-frontier analysis giving a closed factorial sum | 6.78 |
+| [629](python/problem_629.py) | Scatterstone Nim | 626616617 | Grundy numbers by split size and xor partition DP | 1.71 |
+| [630](python/problem_630.py) | Crossed Lines | 9669182880384 | Line deduplication by normalised direction and parallel classes | 37.72 |
+| [631](python/problem_631.py) | Constrained Permutations | 869588692 | Direct-sum block decomposition and insert-minimum DP for indecomposable blocks | 8.62 |
+| [632](python/problem_632.py) | Square Prime Factors | 728378714 | Inclusion-exclusion over squarefree m via DFS enumeration | 6.91 |
+| [633](python/problem_633.py) | Square Prime Factors II | 1.0012e-10 | Elementary symmetric sums of 1/p^2 via Newton identities | 21.69 |
+| [634](python/problem_634.py) | Numbers of the Form a^2b^3 | 4019680944 | Powerful numbers minus square/cube exceptional families | 2.69 |
+| [635](python/problem_635.py) | Subset Sums | 689294705 | Roots-of-unity filter and factorial pass over primes | 18.32 |
+| [636](python/problem_636.py) | Restricted Factorisations | 888316 | Partition-lattice inclusion-exclusion and coin-change DP | 11.62 |
+| [637](python/problem_637.py) | Flexible Digit Sum | 49000634845039 | Digit-grouping classification with bitset DP and exact fallback | 25.18 |
+| [638](python/problem_638.py) | Weighted Lattice Paths | 18423394 | Gaussian binomial product formula | 1.87 |
+| [639](python/problem_639.py) | Summing a Multiplicative Function | 797866893 | Min_25 sieve carrying all 50 power sums as a vector | 372.05 |
+| [640](python/problem_640.py) | Shut the Box | 50.317928 | Value iteration plus exact policy iteration for the toggle MDP | 85.00 |
+| [641](python/problem_641.py) | A Long Row of Dice | 793525366 | Exponent-mod-3 characterisation, Mobius/Mertens summatory W | 5.99 |
+| [642](python/problem_642.py) | Sum of Largest Prime Factors | 631499044 | Largest-prime-factor decomposition with Min_25 prime sums and smooth-count DP | 39.31 |
+| [643](python/problem_643.py) | 2-Friendly | 968274154 | Mobius inversion over odd common divisors with Du Jiao summatory | 3.00 |
+| [644](python/problem_644.py) | Squares on the Line | 20.11208767 | Grundy run event sweep and piecewise-linear I(s) maximisation | 4.51 |
+| [645](python/problem_645.py) | Every Day Is a Holiday | 48894.2174 | Exponential-clock embedding and transfer-matrix integral | 0.23 |
+| [646](python/problem_646.py) | Bounded Divisors | 845218467 | Meet-in-the-middle over divisors of 70! with exact boundary checks | 43.00 |
+| [647](python/problem_647.py) | Linear Transformations of Polygonal Numbers | 563132994232918611 | Parametrisation A=(1+2sv)^2, B=v(1+sv)(s-2)^2/2 and polynomial sums | 0.99 |
+| [648](python/problem_648.py) | Skipping Squares | 301483197 | Backward power-series recurrence for expected skipped squares | 3.49 |
+| [649](python/problem_649.py) | Low-Prime Chessboard Nim | 924668016 | Periodic subtraction-game Grundy numbers and xor DP | 0.31 |
+| [650](python/problem_650.py) | Divisors of Binomial Product | 538319652 | Prime exponents in binomial product via Legendre-type formula | 14.70 |
+| [651](python/problem_651.py) | Patterned Cylinders | 448233151 | Burnside over translations/reversals in both directions, binomial inversion for exactly m colours | 37.28 |
+| [652](python/problem_652.py) | Distinct Values of a Proto-logarithmic Function | 983924497 | primitive-pair counting with Mobius inversion, same-base rational classes subtracted | 0.21 |
+| [653](python/problem_653.py) | Frictionless Tube | 1130658687 | shrunken coordinates and order statistic of wall-crossing distances | 4.60 |
+| [654](python/problem_654.py) | Neighbourly Constraints | 815868280 | linear recurrence via Berlekamp-Massey and Bostan-Mori with NTT polynomial multiplication (embedded C++) | 34.11 |
+| [655](python/problem_655.py) | Divisible Palindromes | 2000008332 | meet-in-the-middle residue frequencies per length (embedded C++, OpenMP) | 40.48 |
+| [656](python/problem_656.py) | Palindromic Sequences | 888873503555187 | continued-fraction blocks of palindromic prefix lengths, arithmetic-series sums | 1.19 |
+| [657](python/problem_657.py) | Incomplete Words | 219493139 | inclusion-exclusion over alphabet subsets with geometric sums (embedded C/OpenMP) | 10.72 |
+| [658](python/problem_658.py) | Incomplete Words II | 958280177 | swapped summation with recurrence for alphabet-size coefficients (embedded C/OpenMP) | 10.57 |
+| [659](python/problem_659.py) | Largest Prime | 238518915714422000 | sieve over primes 1 mod 4 dividing out of 4k^2+1 in both root residue classes (embedded C) | 6.11 |
+| [660](python/problem_660.py) | Pandigital Triangles | 474766783 | 120-degree triangle parametrisation, ratio-bounded search and digit masks (embedded C++) | 54.41 |
+| [661](python/problem_661.py) | A Long Chess Match | 646231.2177 | closed-form resolvent of the score-difference random walk, Decimal arithmetic | 0.31 |
+| [662](python/problem_662.py) | Fibonacci Paths | 860873428 | row-by-row DP streaming Fibonacci-length steps (embedded C++) | 37.60 |
+| [663](python/problem_663.py) | Sums of Subarrays | 1884138010064752 | direct first 10^7 updates, then 16-ary segment tree for remaining updates (embedded C++) | 18.79 |
+| [664](python/problem_664.py) | An Infinite Game | 35295862 | golden-ratio potential weight, log-sum-exp evaluation of ceil(log_phi W) | 0.43 |
+| [665](python/problem_665.py) | Proportionate Nim | 11541685709674 | greedy losing-pair construction with rotated-bitset candidate search (embedded C++, AVX-512 with scalar fallback) | 151.77 |
+| [666](python/problem_666.py) | Polymorphic Bacteria | 0.48023168 | fixed-point iteration of extinction generating functions in Decimal arithmetic | 3.58 |
+| [667](python/problem_667.py) | Moving Pentagon | 1.5276527928 | symmetric equilateral pentagon, width vs inner-corner critical constraints solved at 50-digit precision | 13.71 |
+| [668](python/problem_668.py) | Square Root Smooth Numbers | 2811077773 | complement counting of pm pairs with Min_25 prime sieve (embedded C) | 3.42 |
+| [669](python/problem_669.py) | The King's Banquet | 56342087360542122 | Fibonacci seating recursion with block-length descent to the target chair | 7.88 |
+| [670](python/problem_670.py) | Colouring a Strip | 551055065 | transfer matrix over colour-symmetry states, matrix powering | 0.48 |
+| [671](python/problem_671.py) | Colouring a Loop | 946106780 | fixed-seam transfer matrices with Burnside over rotations | 3.92 |
+| [672](python/problem_672.py) | One More One | 91627537 | periodic coefficient sums for the ceil(x/7) process | 0.39 |
+| [673](python/problem_673.py) | Beds and Desks | 700325380 | alternating path/cycle components of two involutions, type factorials and internal symmetries | 0.20 |
+| [674](python/problem_674.py) | Solving I-equations | 416678753 | hash-consed DAG, first-order unification with union-find and occurs check (embedded C++) | 26.31 |
+| [675](python/problem_675.py) | 2^omega(n) | 416146418 | multiplicative update over prime exponents of factorials (embedded C) | 20.08 |
+| [676](python/problem_676.py) | Matching Digits | 3562668074339584 | tight binary DP over digit-sum difference between bases | 0.19 |
+| [677](python/problem_677.py) | Coloured Graphs | 984183023 | rooted coloured-tree DP with multiset equations and Otter dissimilarity correction, embedded C | 2.71 |
+| [678](python/problem_678.py) | Fermat-like Equations | 1986065 | sum-of-two-squares formula for e=2, divisor enumeration for e=3, power-pair enumeration for e>=4, embedded C | 14.61 |
+| [679](python/problem_679.py) | Freefarea | 644997092988678 | Aho-Corasick automaton with keyword mask DP | 0.29 |
+| [680](python/problem_680.py) | Yarra Gnisrever | 563917241 | implicit treap of arithmetic-progression segments with lazy reversal, embedded C++ | 66.60 |
+| [681](python/problem_681.py) | Maximal Area | 2611227421428 | Brahmagupta parametrisation with squarefree-kernel enumeration | 39.14 |
+| [682](python/problem_682.py) | 5-Smooth Pairs | 290872710 | order-32 linear recurrence from diagonal extraction, Kitamasa exponentiation | 3.42 |
+| [683](python/problem_683.py) | The Chase II | 2.38955315e11 | spectral hitting-time moments for the dice-difference walk on a cycle | 0.68 |
+| [684](python/problem_684.py) | Inverse Digit Sum | 922058210 | closed form for S(k) summed over Fibonacci numbers | 0.23 |
+| [685](python/problem_685.py) | Inverse Digit Sum II | 662878999 | digit-deficit unranking with zero-run skipping | 5.28 |
+| [686](python/problem_686.py) | Powers of Two | 193060223 | fixed-point scan of fractional parts of j*log10(2) with certified margins, embedded C | 5.23 |
+| [687](python/problem_687.py) | Shuffling Cards | 0.3285320869 | binomial moments via inclusion-exclusion over rank bonds, exact fractions | 0.67 |
+| [688](python/problem_688.py) | Piles of Plates | 110941813 | summation swap over (k,m) with arithmetic-series inner sum, embedded C | 15.31 |
+| [689](python/problem_689.py) | Binary Series | 0.56565454 | characteristic-function (Gil-Pelaez) integral, Simpson rule in embedded C | 14.90 |
+| [690](python/problem_690.py) | Tom and Jerry | 415157690 | forest of lobsters counted by core path, Euler transform | 3.58 |
+| [691](python/problem_691.py) | Long Substring with Many Repetitions | 11570761 | suffix automaton occurrence counts, embedded C | 4.22 |
+| [692](python/problem_692.py) | Siegbert and Jo | 842043391019219959 | Zeckendorf smallest term with Fibonacci prefix-sum recursion | 0.20 |
+| [693](python/problem_693.py) | Finite Sequence Generator | 699161 | alive-set simulation with plateau binary search on latest termination index, embedded C | 121.48 |
+| [694](python/problem_694.py) | Cube-full Divisors | 1339784153569958487 | summation swap over cube-full d=x^3*y with y cube-free supported on x, embedded C | 3.23 |
+| [695](python/problem_695.py) | Random Rectangles | 0.1017786859 | closed-form double integral after ordering points by coordinates | 0.27 |
+| [696](python/problem_696.py) | Mahjong | 436944244 | subset-construction suit DP, polynomial interpolation in n, series log/exp | 10.79 |
+| [697](python/problem_697.py) | Randomly Decaying Sequence | 4343871.06 | Gamma quantile for sum of exponentials | 7.43 |
+| [698](python/problem_698.py) | 123 Numbers | 57808202 | multinomial counting by admissible digit counts and lexicographic unranking | 0.58 |
+| [699](python/problem_699.py) | Triffle Numbers | 37010438774467572 | generation of sigma-supported prime factors with Pollard-Rho, embedded C | 3.81 |
+| [700](python/problem_700.py) | Eulercoin | 1517926517777556 | record lows as semiconvergents of the continued fraction of C/M | 0.52 |
+| [701](python/problem_701.py) | Expected largest black connected area in a random 7x7 grid | 13.51099836 | see docstring | — |
+| [702](python/problem_702.py) | Sum of minimum jumping-flea times over upward triangles in a hexagon | 622305608172525546 | see docstring | — |
+| [703](python/problem_703.py) | Count Boolean functions avoiding simultaneous truth on a shift-register orbit | 843437991 | see docstring | — |
+| [704](python/problem_704.py) | Sum of the largest power-of-two exponents occurring in binomial rows | 501985601490518144 | see docstring | — |
+| [705](python/problem_705.py) | Total inversion count over all divided sequences of the prime-digit string | 480440153 | see docstring | — |
+| [706](python/problem_706.py) | Count digit strings whose number of substrings divisible by 3 is a multiple of 3 | 884837055 | see docstring | — |
+| [707](python/problem_707.py) | Sum of numbers of solvable Lights Out states over Fibonacci heights | 652907799 | see docstring | — |
+| [708](python/problem_708.py) | Sum of 2^(number of prime factors with multiplicity) up to 10^14 | 28874142998632109 | see docstring | — |
+| [709](python/problem_709.py) | Number of even-bag packings, via Entringer numbers | 773479144 | see docstring | — |
+| [710](python/problem_710.py) | First n > 42 for which the number of palindromic compositions of n containing a 2 is a multiple of a million | 1275000 | see docstring | — |
+| [711](python/problem_711.py) | Sum of starting values for which the second player wins the binary blackboard game | 541510990 | see docstring | — |
+| [712](python/problem_712.py) | Sum over pairs of total prime-exponent differences, modulo 1,000,000,007 | 413876461 | see docstring | — |
+| [713](python/problem_713.py) | Sum over m of the fewest fuse-pair tests guaranteeing a working pair | 788626351539895 | see docstring | — |
+| [714](python/problem_714.py) | Sum of smallest duodigit multiples up to 50000, in scientific notation | 2.452767775565e20 | see docstring | — |
+| [715](python/problem_715.py) | Sextuplet norms: a summatory multiplicative function at 10^12 | 883188017 | see docstring | — |
+| [716](python/problem_716.py) | Sum over all row/column orientations of the number of strongly connected components of a grid graph | 238948623 | see docstring | — |
+| [717](python/problem_717.py) | Sum over odd primes of a doubly exponential modular expression | 1603036763131 | see docstring | — |
+| [718](python/problem_718.py) | Sum of unreachable numbers for a three-generator semigroup, modulo 1,000,000,007 | 228579116 | see docstring | — |
+| [719](python/problem_719.py) | Sum of S-numbers up to 10^12 | 128088830547982 | see docstring | — |
+| [720](python/problem_720.py) | Rank of the first unpredictable permutation of size 2^25 | 688081048 | see docstring | — |
+| [721](python/problem_721.py) | Sum of floors of high powers of ceil(sqrt(a)) + sqrt(a), modulo 999,999,937 | 700792959 | see docstring | — |
+| [722](python/problem_722.py) | Evaluate a slowly converging divisor-sum series near q = 1 | 3.376792776502e132 | see docstring | — |
+| [723](python/problem_723.py) | Sum over divisors of counts of Pythagorean lattice quadrilaterals | 1395793419248 | see docstring | — |
+| [724](python/problem_724.py) | Expected package distance for randomly instructed drones | 18128250110 | see docstring | — |
+| [725](python/problem_725.py) | Sum of digit-sum numbers with up to 2020 digits, modulo 10^16 | 4598797036650685 | see docstring | — |
+| [726](python/problem_726.py) | Falling Bottles | 578040951 | label bottles by (x,y), x,y>=0, x+y<n | — |
+| [727](python/problem_727.py) | Project Euler 727: Triangle of Circular Arcs | 3.64039141 | place the three centres in coordinates from their pairwise distances, locate the tangency points, and solve two-by-two linear systems for... | — |
+| [728](python/problem_728.py) | Circle of Coins | 709874991 | F(n,k) = 2^rank of the circulant interval matrix over GF(2), and the rank is n - deg gcd(1+x+...+x^(k-1), x^n+1) | — |
+| [729](python/problem_729.py) | Range of Periodic Sequence | 308896374.2502 | a cycle of exact period d is determined by the sign pattern of its points, an aperiodic binary necklace; there are 2^d-2 periodic points ... | — |
+| [730](python/problem_730.py) | Shifted Pythagorean Triples | 1315965924 | for k=0 use Euclid's parametrisation | — |
+| [731](python/problem_731.py) | Project Euler 731: A Stoneham Number | 6086371427 | only terms with 3^i below the digit position can matter | — |
+| [732](python/problem_732.py) | Standing on the Shoulders of Trolls | 45609 | if trolls escape in some order, troll i can escape exactly when the total height of those who escaped before it is at most H(1-1/sqrt(2))... | — |
+| [733](python/problem_733.py) | Ascending Subsequences | 574368578 | coordinate-compress the values and maintain Fenwick trees over value rank holding, for subsequence lengths 1..3, the count and the sum of... | — |
+| [734](python/problem_734.py) | A Bit of Prime | 557988060 | with 20-bit masks, let f(m) be the number of primes up to n that are submasks of m (subset zeta transform of the prime indicator) | — |
+| [735](python/problem_735.py) | Divisors of 2n^2 | 174848216767932 | swap the summation over divisors d | — |
+| [736](python/problem_736.py) | Paths to Equality | 25332747903959376 | with R r-steps and S s-steps, writing alpha_b for the number of r-steps taken when b s-steps have already occurred gives closed forms for... | — |
+| [737](python/problem_737.py) | Project Euler 737: Coin Loops | 757794899 | build the stack from the top down | — |
+| [738](python/problem_738.py) | Counting Ordered Factorisations | 143091030 | strip the factors equal to 1 | — |
+| [739](python/problem_739.py) | Summation of Summations | 711399016 | with r=n-1, the final value is sum_{t=1}^r T_t L_{t+1}, where L is the Lucas sequence and T_t = (t/r) C(2r-t-1, r-1) | — |
+| [740](python/problem_740.py) | Secret Santa | 0.0189581208 | by symmetry the state is (c0,c1,c2), the numbers of remaining people with 0, 1 or 2 copies of their own name still in the hat; the number... | — |
+| [741](python/problem_741.py) | Binary Grid Colouring | 602756858 | Burnside's lemma, g(n) = (I + T + 2R + 2V + 2D)/8, for the fixed-point counts of the identity, half-turn, quarter-turn, side reflection a... | — |
+| [742](python/problem_742.py) | Minimum Area of a Convex Grid Polygon | 18397727 | in one quadrant the chain from the top edge to the side edge consists of edge vectors (p_i,-q_i) with p_i,q_i>0, distinct slopes q_i/p_i ... | — |
+| [743](python/problem_743.py) | Window into a Matrix | 259158998 | column sums must be k-periodic with period sum k | — |
+| [744](python/problem_744.py) | Project Euler 744: What? Where? When? | 0.0001999600 | if T is the number of questions needed for one side to reach n points and the red card sits in a uniform position, the game ends normally... | — |
+| [745](python/problem_745.py) | Sum of Squares II | 94586478 | writing n = s d^2 with s squarefree, the largest square divisor is d^2 | — |
+| [746](python/problem_746.py) | A Messy Dinner | 867150922 | inclusion-exclusion over the set of families forced to sit in a block of four consecutive seats | — |
+| [747](python/problem_747.py) | Triangular Pizza | 681813395 | a sector between consecutive cuts is a triangle either when its endpoints lie on one side, or when it spans a vertex and the two endpoint... | — |
+| [748](python/problem_748.py) | Upside Down Diophantine Equation | 276402862 | primitive solutions are x=qr, y=pr, z=pq where p^2+q^2=13r^2 with gcd(p,q)=1 | — |
+| [749](python/problem_749.py) | Near Power Sums | 13459471903176422 | enumerate digit-count vectors (c_0,...,c_9) with total length at most 16 (about 7.7 million) | — |
+| [750](python/problem_750.py) | Optimal Card Stacking | 160640 | let P(k) be the initial position of label k | — |
+| [751](python/problem_751.py) | Project Euler 751: Concatenation Coincidence | 2.223561019313554106173177 | iterate the concatenation map in high-precision Decimal arithmetic | — |
+| [752](python/problem_752.py) | Project Euler 752: Powers of 1 + sqrt(7) | 5610899769745488 | the norm of 1 + sqrt(7) is -6, so if gcd(x, 6) != 1 the required congruence is impossible and g(x) = 0 | — |
+| [753](python/problem_753.py) | Project Euler 753: Fermat Equation | 4714126766770661630 | if p is congruent to 2 modulo 3, cubing is a bijection on the non-zero residues, so a solution exists exactly when a != -b, giving F(p) =... | — |
+| [754](python/problem_754.py) | Project Euler 754: Product of Gauss Factorials | 785845900 | use Mobius inversion for the coprimality condition | — |
+| [755](python/problem_755.py) | Project Euler 755: Not Zeckendorf | 2877071595975576960 | the required sum is exactly the number of subsets of the Fibonacci numbers (1, 2, 3, 5, ...) whose sum does not exceed the limit | — |
+| [756](python/problem_756.py) | Project Euler 756: Approximating a Sum | 607238.610661 | for a fixed k, let c_k be the expected coefficient of f(k) in the approximating sum | — |
+| [757](python/problem_757.py) | Project Euler 757: Stealthy Numbers | 75737353 | a stealthy number can be written as x(x+1)y(y+1) with x, y >= 1 | — |
+| [758](python/problem_758.py) | Project Euler 758: Buckets of Water | 331196954 | for capacities a < b with gcd(a, b) = 1, write u = a^{-1} mod b and v = (ua - 1)/b | — |
+| [759](python/problem_759.py) | Project Euler 759: A Squared Recurrence | 282771304 | induction on the recurrence shows f(n) = n * s_2(n), where s_2(n) is the binary digit sum (popcount) of n | — |
+| [760](python/problem_760.py) | Project Euler 760: Sum over Bitwise Operators | 172747503 | bit by bit, the three operators contribute 0 for bits (0,0) and 2 for the other three combinations, so the summand is 2 * (k or (n-k)) | — |
+| [761](python/problem_761.py) | Project Euler 761: Runner and Swimmer | 5.05505046 | by symmetry the extremal play is described by a single angle alpha, with critical speed V = sec(alpha): the swimmer first moves out to th... | — |
+| [762](python/problem_762.py) | Project Euler 762: Amoebas in a 2D Grid | 285528863 | reverse the process column by column | — |
+| [763](python/problem_763.py) | Project Euler 763: Amoebas in a 3D Grid | 798443574 | see docstring | — |
+| [764](python/problem_764.py) | Project Euler 764: Asymmetric Diophantine Equation | 255228881 | writing the equation as (z - 4x)(z + 4x) = y^4 and using coprimality gives three parametrisations | — |
+| [765](python/problem_765.py) | Project Euler 765: Trillionaire | 0.2429251641 | change to the risk-neutral measure Q under which each round is won with probability 1/2 | — |
+| [766](python/problem_766.py) | Project Euler 766: Sliding Block Puzzle | 2613742 (unverified: board layout from statement image unconfirmed) | exhaustive breadth-first search over canonical states | — |
+| [767](python/problem_767.py) | Project Euler 767: Window into a Matrix II | 783976175 | write n = qk | — |
+| [768](python/problem_768.py) | Project Euler 768: Chandelier | 14655308696436060 | grouping the 360 positions by their residue modulo 12 splits them into 12 groups of 30 positions, each group being a scaled copy of the 3... | — |
+| [769](python/problem_769.py) | Project Euler 769: Binary Quadratic Form | 14246712611506 | completing the square, with alpha = ((2x + 5y) + y sqrt(13)) / 2, the equation says Norm(alpha) = z^2 in Q(sqrt(13)) | — |
+| [770](python/problem_770.py) | Project Euler 770: Delphi Flip | 127311223 | let v(t, g) be the guaranteed final multiplier with t takes and g gives remaining | — |
+| [771](python/problem_771.py) | Project Euler 771: Pseudo-Geometric Sequences | 398803409 | every such sequence lies in a maximal chain obtained by extending it in both directions while the condition holds | — |
+| [772](python/problem_772.py) | Project Euler 772: Balancing the Partition | 83985379 | the threshold is f(k) = 2 * lcm(1, ..., k) | — |
+| [773](python/problem_773.py) | Project Euler 773: Roulette | 556206950 | write P for the product of the first k primes ending in 7 | — |
+| [774](python/problem_774.py) | Project Euler 774: Conjunctive Sequences | 459155763 | let D(l, b, L, R) count such sequences of length l with terms at most b and boundary conditions L, R on the first and last terms, where a... | — |
+| [775](python/problem_775.py) | Project Euler 775: Saving Paper | 946791106 | the saving for n cubes is 6n - S(n), where S(n) is the minimum surface area of a polycube of n cubes | — |
+| [776](python/problem_776.py) | Digit-sum division sum | 9.627509725002e33 | digit DP over the decimal digits of N grouping numbers by digit sum s, accumulating exact count and exact sum of the numbers in each group | — |
+| [777](python/problem_777.py) | Sum over Lissajous curve self-crossings | 2.533018434e23 | for coprime a, b the crossing sum is d(a, b) = 2ab - 3(a+b)/2 if 10 does not divide ab, d(a, b) = (2ab - 3a - 3b + 4)/4 if 10 divides ab ... | — |
+| [778](python/problem_778.py) | Freshman's product sum over digitwise products | 146133880 | decimal positions are independent | — |
+| [779](python/problem_779.py) | Average of a smallest-prime-factor exponent function | 0.547326103833 | the density of integers whose smallest prime factor is p and in which p occurs with exponent a is D(p) * (1/p^a - 1/p^(a+1)), where D(p) ... | — |
+| [780](python/problem_780.py) | Tilings of rectangular tori by unit equilateral triangles | 613979935 | write n = 2m (odd n is impossible, by area/determinant considerations below) and h = sqrt(3)/2 | — |
+| [781](python/problem_781.py) | Counting Feynman diagrams | 162450870 | label the n degree-3 vertices and add a special element s for the two degree-1 vertices | — |
+| [782](python/problem_782.py) | Distinct rows and columns: minimum complexity by number of ones | 318313204 | complexity 1 occurs only for k = 0 and k = n^2 | — |
+| [783](python/problem_783.py) | Expected sum of squared black-ball removals from an urn | 136666597 | track the first two moments of X_t, the number of black balls in the urn just before the removal on turn t | — |
+| [784](python/problem_784.py) | Sum over reciprocal pairs | 5833303012576429231 | if r is the common inverse residue, write d = p - r | — |
+| [785](python/problem_785.py) | Primitive solutions of a symmetric Diophantine equation | 29526986315080920 | with a = y-x, b = z-y, s = x+y+z the equation becomes 64(a^2+ab+b^2) = 19 s^2, so s = 8t and (a/t, b/t) is a rational point on A^2+AB+B^2... | — |
+| [786](python/problem_786.py) | Billiard traces in a quadrilateral returning to a corner | 45594532839912702 | place the quadrilateral at A=(0,0), B=(1,0), C=(1,sqrt(3)), D=(-1/2,sqrt(3)/2), and use coordinates in the basis e1=(1,0), e2=(1/2,sqrt(3... | — |
+| [787](python/problem_787.py) | Bézout's game: counting winning positions | 202642367520564145 | a move from (a, b) goes to a Farey neighbour (a', b') with /b a' - a b'/ = 1, a' <= a, b' <= b (or wins at once if a = 1 or b = 1) | — |
+| [788](python/problem_788.py) | Counting dominating numbers | 471745499 | count by number of digits L and by the dominating digit d, which occurs m > L/2 times (so d is unique) | — |
+| [789](python/problem_789.py) | Minimal pairing modulo a prime | 13431419535872807040 | compare an arbitrary pairing M with the inverse pairing I (pairs {a, a^{-1}}, plus the special pair {1, -1}) | — |
+| [790](python/problem_790.py) | Clock grid after many rectangular hour increments | 16585056588495119 | sweep a vertical line over the rectangle x-boundaries | — |
+| [791](python/problem_791.py) | Sum over quadruples whose average is twice their variance | 404890862 | for a <= b <= c <= d with sum s, average = 2 * variance is s^2 + 2s = 4(a^2 + b^2 + c^2 + d^2) | — |
+| [792](python/problem_792.py) | 2-adic valuation of a central-binomial partial sum | 2500500025183626 | put b_k = (-2)^k * C(2k, k), so 3*S(n) + 4 = 1 + 3*sum_{k<=n} b_k | — |
+| [793](python/problem_793.py) | Median of pairwise products of a pseudorandom sequence | 475808650131120 | generate and sort the sequence | — |
+| [794](python/problem_794.py) | Seventeen points in successively refined intervals | 8.146681749623 | at step n each of x_1..x_n lies in a distinct bin [k/n, (k+1)/n) | — |
+| [795](python/problem_795.py) | Alternating gcd sum | 955892601606483 | write gcd(n, i^2) = sum_{d / n, d / i^2} phi(d) | — |
+| [796](python/problem_796.py) | Expected draws to see every suit, rank and deck design | 43.20649061 | E[T] = sum_{t>=0} P(T > t), and inclusion-exclusion over the sets of missing suits (a of 4), ranks (b of 13) and deck designs (c of 10) | — |
+| [797](python/problem_797.py) | Sum of cyclogenic polynomials evaluated at 2 | 47722272 | a monic divisor of x^n - 1 is a product of distinct cyclotomic factors Phi_d(x) for d / n, and it is n-cyclogenic iff the lcm of the indi... | — |
+| [798](python/problem_798.py) | Card stacking game: counting losing initial positions | 132996198 | the suits are independent piles, so we need the Grundy number of one suit | — |
+| [799](python/problem_799.py) | Pentagonal number with over 100 representations as a sum of two | 1096910149053902 | with x = 6N-1, u = 6a-1, v = 6b-1, the equation P_N = P_a + P_b becomes u^2 + v^2 = x^2 + 1 with u, v = 5 (mod 6) | — |
+| [800](python/problem_800.py) | Counting hybrid integers p^q q^p | 1412403576 | p^q q^p <= N iff q ln p + p ln q <= ln N | — |
+| [801](python/problem_801.py) | Project Euler 801: sum over a prime interval of counts of x^y = y^x (mod p) | 638129754 | pairs both divisible by p contribute (p-1)^2 | — |
+| [802](python/problem_802.py) | Project Euler 802: sum of x-coordinates of periodic points of a quadratic map | 973873727 | for z -> z^2 - z + i*pi, the roots of f^(n)(z) = z sum to 2 (n = 1) and 2^(n-1) (n >= 2) | — |
+| [803](python/problem_803.py) | Project Euler 803: first occurrence of a word in a Rand48 letter stream | 9300900470636 | recover the unique 48-bit state producing each nine-letter word | — |
+| [804](python/problem_804.py) | Project Euler 804: lattice points under a binary quadratic form | 4921370551019052 | T(N) counts nonzero (x, y) with x^2 + xy + 41y^2 <= N | — |
+| [805](python/problem_805.py) | Project Euler 805: smallest integers whose digit rotation is a cube ratio | 119719335 | for r = (u/v)^3 write a = u^3, b = v^3, D = 10b - a | — |
+| [806](python/problem_806.py) | Project Euler 806: Nim-losing positions along the optimal Hanoi path | 94394343 | by time-reversal symmetry f(n) = k(2^n - 1)/2 where k counts positions whose peg counts (a, b, c) satisfy a xor b xor c = 0 | — |
+| [807](python/problem_807.py) | Project Euler 807: probability that two random rope loops separate | 0.1091523673 | track the relative angular offset r in [0, 1] of the two loops and an integer linking count s | — |
+| [808](python/problem_808.py) | Project Euler 808: sum of the first fifty reversible prime squares | 3807504276997394 | sieve primes up to 5*10^7 with NumPy, square them, reverse the decimal digits vectorially, and keep squares whose reverse is again the sq... | — |
+| [809](python/problem_809.py) | Project Euler 809: a rational recurrence that produces a power tower | 75353432948733 | writing L_k(m) = f(m + 1/k), the recurrence gives L_k(m) = L_{k-1}(L_k(m - 1)) for k > 2, with L_2(m) = m + 2 | — |
+| [810](python/problem_810.py) | Project Euler 810: the five-millionth XOR-prime | 124136381 | XOR-primes are irreducible polynomials over GF(2) written in binary | — |
+| [811](python/problem_811.py) | Project Euler 811: a bitwise recursion evaluated at a huge sparse index | 327287526 | A(n) depends only on the zero gaps between the 1-bits of n, read from the top: if the gaps (including trailing zeros last) are g_1, g_2, ... | — |
+| [812](python/problem_812.py) | Project Euler 812: counting dynamical polynomials by degree | 986262698 | roots are 2cos(2*pi*k/m), grouped into irreducible factors of degree phi(m)/2 (degree 1 for m = 1, 2) | — |
+| [813](python/problem_813.py) | Project Euler 813: a huge XOR-power modulo a prime | 14063639 | 11 is x^3 + x + 1 over GF(2) and the exponent is 8^12 * 12^8 = 2^52 * 3^8 | — |
+| [814](python/problem_814.py) | Project Euler 814: looking directions with exactly half the people screaming | 307159326 | pair opposite people into 2n columns of two rows; the wrap between the last and first column is twisted | — |
+| [815](python/problem_815.py) | Project Euler 815: expected maximum number of open piles in a card process | 54.12691621 | E[max] = sum_{k>=1} Prob(max >= k) | — |
+| [816](python/problem_816.py) | Project Euler 816: shortest distance among two million pseudorandom points | 20.880613018 | sort the points by x | — |
+| [817](python/problem_817.py) | Project Euler 817: smallest square whose base-p expansion contains a digit | 93158936107011 | for digit a = p - d with p = 10^9 + 7, if a is a quadratic residue mod p (p = 3 mod 4, so the root is a^((p+1)/4)) the least root gives t... | — |
+| [818](python/problem_818.py) | Project Euler 818: fourth moment of the number of SETs in a 12-card hand | 11871909492066000 | cards are points of F_3^4 and SETs are its 1080 affine lines | — |
+| [819](python/problem_819.py) | Project Euler 819: expected absorption time of iterative sampling | 1995.975556 | run the process backwards: with k distinct ancestors, the next ancestor count is the number of distinct labels in k uniform draws from n ... | — |
+| [820](python/problem_820.py) | Project Euler 820: sum of the n-th decimal digits of reciprocals | 44967734 | the n-th digit of 1/k is floor(10 * (10^(n-1) mod k) / k) | — |
+| [821](python/problem_821.py) | Project Euler 821: largest covered part of [1, n] by a 123-separable set | 9219661511328178 | split integers by their part coprime to 6; in each component {m 2^a 3^b} choosing a base covers the tromino {(a,b), (a+1,b), (a,b+1)} and... | — |
+| [822](python/problem_822.py) | Project Euler 822: repeatedly squaring the smallest list entry | 950591530 | entries are b^(2^t); track them by log-value in a heap and simulate until the smallest entry's square reaches the current maximum | — |
+| [823](python/problem_823.py) | Project Euler 823: factor shuffle after an enormous number of rounds | 865849519 | each number is a pile of prime factors in increasing order; a round removes the first factor of every pile, sorts the removed factors and... | — |
+| [824](python/problem_824.py) | Project Euler 824: non-attacking sliders on a cylindrical board | 26532152736197 | Lagrange inversion on the independence polynomial of a cycle gives L(N, K) = sum_j (-1)^(Nj) C(N, j) c(N(N-2j), K-Nj), where c(m, k) = (m... | — |
+| [825](python/problem_825.py) | Project Euler 825: chasing game on a circular track, summed to 10^14 | 32.34481054 | eliminating the distance states of the game shows S(n) = a_n / b_n where a_n = 3a_{n-1} + 3a_{n-2} - a_{n-3} and b_n = 8b_{n-1} - 18b_{n-... | — |
+| [826](python/problem_826.py) | Birds on a wire: average expected painted length over odd primes below 10^6 | 0.3889014797 | order the birds and look at the n+1 spacings (including the two end spacings), which are exchangeable with a Dirichlet(1,...,1) law | — |
+| [827](python/problem_827.py) | Smallest integer occurring in exactly a given number of Pythagorean triples | 397289979 | see docstring | — |
+| [828](python/problem_828.py) | Numbers challenge: cheapest subset reaching each target | 148693670 | see docstring | — |
+| [829](python/problem_829.py) | Smallest integer with the same factor-tree shape as n!!, summed | 41768797657018024 | see docstring (unverified: script OOM-killed on rerun 2026-12-23; answer from prototype runs) | — |
+| [830](python/problem_830.py) | A binomial-weighted power sum at a huge index, modulo prime cubes | 254179446930484376 | see docstring | — |
+| [831](python/problem_831.py) | Leading base-7 digits of a triple binomial sum | 5226432553 | see docstring | — |
+| [832](python/problem_832.py) | Sum of the numbers written by a greedy xor mex process | 552839586 | see docstring | — |
+| [833](python/problem_833.py) | Products of two triangular numbers that are perfect squares | 43884302 | see docstring | — |
+| [834](python/problem_834.py) | Divisibility indices in an add-and-divide sequence, summed over n | 1254404167198752370 | see docstring | — |
+| [835](python/problem_835.py) | Perimeters of Pythagorean triangles with two consecutive sides | 1050923942 | see docstring | — |
+| [836](python/problem_836.py) | A bold proposition: concatenate the initial letters of the bolded words | aprilfoolsjoke | the statement asks for the concatenation of the first letters of each bolded word, in order | — |
+| [837](python/problem_837.py) | Amidakuji arrangements returning three objects to their start | 428074856 | see docstring | — |
+| [838](python/problem_838.py) | Smallest integer sharing a factor with every number up to 10^6 ending in 3 | 250591.442792 | see docstring | — |
+| [839](python/problem_839.py) | Steps to sort beans into nondecreasing bowls by moving one bean right | 150893234438294408 | see docstring | — |
+| [840](python/problem_840.py) | Partition weights from the arithmetic derivative | 194396971 | see docstring | — |
+| [841](python/problem_841.py) | Shaded area of regular star polygons with Fibonacci parameters | 381.7860132854 | see docstring | — |
+| [842](python/problem_842.py) | Self-intersections summed over all star polygons on n points | 885226002 | see docstring | — |
+| [843](python/problem_843.py) | Possible eventual periods of the neighbour-difference circle map | 2816775424692 | see docstring | — |
+| [844](python/problem_844.py) | Distinct k-Markov numbers summed over an enormous range of k | 101805206 | see docstring | — |
+| [845](python/problem_845.py) | Prime digit sum: find the 10^16-th positive integer with prime digit sum | 45009328011709400 | digit DP | — |
+| [846](python/problem_846.py) | Magic bracelets: cycles in a graph defined by x^2 + 1 products | 9851175623 | see docstring | — |
+| [847](python/problem_847.py) | Worst-case questions to find a magic bean on three plates | 381868244 | see docstring | — |
+| [848](python/problem_848.py) | Optimal guessing race between two secret numbers | 188.45503259 | see docstring | — |
+| [849](python/problem_849.py) | Possible final score multisets in a double round-robin tournament | 936203459 | see docstring | — |
+| [850](python/problem_850.py) | Fractional parts of powers, summed over odd exponents | 878255725 | see docstring | — |
+| [851](python/problem_851.py) | Project Euler 851: SOP and POS | 726358482 | for one coordinate the generating function is 2*sum sigma_1(m)q^m, so R_n is a coefficient of its n-th power, a quasimodular form | — |
+| [852](python/problem_852.py) | Project Euler 852: Coins in a Box | 130.313496 | with f fair and u unfair coins left, the value splits into an optimal-stopping value U(f/(f+u)) for the current coin plus the expected va... | — |
+| [853](python/problem_853.py) | Project Euler 853: Pisano Periods 1 | 44511058204 | pi(n) divides 120 iff F_120=0 and F_121=1 modulo n, i.e | — |
+| [854](python/problem_854.py) | Project Euler 854: Pisano Periods 2 | 29894398 | pi(n)/p iff n/G_p=gcd(F_p,F_(p+1)-1), so the largest n with pi(n)=p is G_p when pi(G_p)=p and 1 otherwise | — |
+| [855](python/problem_855.py) | Project Euler 855: Delphi Paper | 6.8827571976e-57 | for one dimension with remaining counts r_i, optimal play gives prod(r_i!)/(sum r_i)!: Alex equalises x_i*V(r-e_i), and the factorial rat... | — |
+| [856](python/problem_856.py) | Project Euler 856: Waiting for a Pair | 17.09661501 | by symmetry the state is the numbers of ranks with 0..4 cards left plus the remaining count of the previous rank | — |
+| [857](python/problem_857.py) | Project Euler 857: Beautiful Graphs | 966332096 | green/brown edges must form disjoint cliques (a neutral path plus a red/blue edge would make a cycle with only one of red/blue), blocks h... | — |
+| [858](python/problem_858.py) | Project Euler 858: LCM | 973077199 | split each integer into its 23-smooth part and at most one prime factor above 23 (two such primes, or a square, would exceed 800) | — |
+| [859](python/problem_859.py) | Project Euler 859: Cookie Game | 1527162658488196 | a pile is a partizan component with Odd as Left | — |
+| [860](python/problem_860.py) | Project Euler 860: Gold and Silver Coin Game | 958666903 | a stack is a partizan component | — |
+| [861](python/problem_861.py) | Project Euler 861: Products of Bi-Unitary Divisors | 672623540591 | for n=prod p^e, a divisor is bi-unitary iff no exponent equals e/2 for even e | — |
+| [862](python/problem_862.py) | Project Euler 862: Larger Digit Permutation | 6111397420935766740 | for a fixed digit multiset with M valid permutations, the values of T over those permutations are 0,1,...,M-1 in some order, contributing... | — |
+| [863](python/problem_863.py) | Project Euler 863: Different Dice | 3862.871397 | with r leftover outcomes, rolling a d-sided die (d=5 or 6) stops with probability 1-(dr mod k)/(dr) and otherwise continues from remainde... | — |
+| [864](python/problem_864.py) | Project Euler 864: Square + 1 = Squarefree | 110572936177 | inclusion-exclusion gives sum_d mu(d) #{x: d^2 / x^2+1} | — |
+| [865](python/problem_865.py) | Project Euler 865: Triplicate Numbers | 761181918 | deleting three equal adjacent digits is the word problem in the free product of ten copies of Z/3 | — |
+| [866](python/problem_866.py) | Project Euler 866: Tidying Up B | 492401720 | condition on the last piece placed in an interval of length n | — |
+| [867](python/problem_867.py) | Project Euler 867: Tiling Dodecagon | 870557257 | only triangles, squares, hexagons and dodecagons can occur | — |
+| [868](python/problem_868.py) | Project Euler 868: Belfry Maths | 3832914911887589 | Steinhaus-Johnson-Trotter recursion: remove the largest letter, rank the rest recursively to get the block index, and within the block th... | — |
+| [869](python/problem_869.py) | Project Euler 869: Prime Guessing | 14.97696693 | feedback reveals each bit, so at depth i the player knows the lower i bits and that the prime is at least 2^i; guessing the majority next... | — |
+| [870](python/problem_870.py) | Project Euler 870: Stone Game IV | 229.9129353234 | the losing pile sizes for ratio r are generated by H_1=1, H_(j+1)=H_j+H_l where l is the smallest index with r*H_l>=H_j (verified against... | — |
+| [871](python/problem_871.py) | Project Euler 871: Drifting Subsets | 2848790 | A is drifting iff f is injective on A and A is disjoint from f(A) | — |
+| [872](python/problem_872.py) | Project Euler 872: Recursive Tree | 2903144925319290239 | induction on the construction shows the parent of k in T_n is k plus the largest power of two not exceeding n-k: at birth node t adopts e... | — |
+| [873](python/problem_873.py) | Project Euler 873: Words with Gaps | 735131856 | choose the A/B run structure (s A-runs, t B-runs, /s-t/<=1) in binom(p-1,s-1)binom(q-1,t-1) ways, then distribute the C's into the p+q+1 ... | — |
+| [874](python/problem_874.py) | Project Euler 874: Maximal Prime Score | 4992775389 | start from all entries equal to k-1 and reduce entries by a total of D, where D must be congruent to -n modulo k | — |
+| [875](python/problem_875.py) | Project Euler 875: Quadruple Congruence | 79645946 | q(n) is multiplicative by the Chinese remainder theorem | — |
+| [876](python/problem_876.py) | Sum over k of triplet-trick distances F(6^k, 10^k) | 457019806569269 | the quantity Q = a^2+b^2+c^2-2ab-2bc-2ca is invariant under the three operations (replacing a by 2(b+c)-a preserves (a-b-c)^2-4bc, etc.) | — |
+| [877](python/problem_877.py) | XOR-product quadratic equation; XOR of the larger roots up to 10^18 | 336785000760344621 | work in GF(2)[x], where the XOR-product is polynomial multiplication | — |
+| [878](python/problem_878.py) | Count XOR-product equation solutions with k <= 10^6, b <= 10^17 | 23707109 | in GF(2)[x] the equation is a^2 + xab + b^2 = k | — |
+| [879](python/problem_879.py) | Count touch-screen passwords on a 4x4 grid of spots | 4350069824940 | a password is exactly a sequence of distinct spots in which every intermediate spot lying on the segment between two consecutive spots ha... | — |
+| [880](python/problem_880.py) | Sum of /x/+/y/ over nested radical pairs with /y/ <= 10^15 | 522095328 | write alpha = A+B+C with A,B,C the real cube roots of integers a,b,c, so alpha^2 is the sum of the two cube roots | — |
+| [881](python/problem_881.py) | Smallest n whose divisor graph has a level of size at least 10^4 | 205702861096933200 | if n = prod p_i^{e_i}, divisors at distance d from n are those obtained by removing prime factors with total exponent d, so the level siz... | — |
+| [882](python/problem_882.py) | Passes needed in the binary-deletion game up to 10^5 | 15800662276 | a pile is a binary string (leading zeros stripped) | — |
+| [883](python/problem_883.py) | Count remarkable triangles with inradius at most 10^6 | 14854003484704 | use Eisenstein integers for the triangular lattice, zeta = exp(i*pi/3) | — |
+| [884](python/problem_884.py) | Sum of greedy cube-subtraction step counts below 10^17 | 1105985795684653500 | let F(N) = sum_{n<N} D(n), so the answer is F(10^17) | — |
+| [885](python/problem_885.py) | Sum of digit-sorted values over all numbers with at most 18 digits | 827850196 | group numbers by the multiset of their non-zero digits, with counts c_1..c_9 and m = sum c_i | — |
+| [886](python/problem_886.py) | Count coprime permutations of 2..34 modulo 83456729 | 5570163 | there are 17 even and 16 odd numbers, and no two evens can be adjacent (they share the factor 2), so evens and odds must alternate, start... | — |
+| [887](python/problem_887.py) | Sum of depth-constrained searching costs | 39896187138661622 | let F_d(h) be the largest range size that can be searched in h questions when the target x may be queried only at depth at most x+d | — |
+| [888](python/problem_888.py) | Losing positions in a pile-splitting game | 227429102 | let g(n) be the Grundy value of a pile of n stones; g(n) is the mex of g(n-1), g(n-2), g(n-4), g(n-9) and all g(a) xor g(n-a) for 1<=a<n | — |
+| [889](python/problem_889.py) | Blancmange-function values at rational points, modulo a prime | 424315113 | let D = 2^k+1 and A = (2^t+1)^r, so the point is x = A/D | — |
+| [890](python/problem_890.py) | Binary partitions of 7^777 modulo 10^9+7 | 820442179 | let p(n) be the number of partitions of n into powers of two, and let S_k be its k-fold prefix sum (S_0=p, S_{k+1}(m)=sum_{j<=m} S_k(j)) | — |
+| [891](python/problem_891.py) | Count ambiguous moments of a clock with identical hands | 1541414 | measure time by u = t/12 in [0,1), t in hours | — |
+| [892](python/problem_892.py) | Sum of black/white face imbalances over non-crossing chord cuttings | 469137427 | fix a boundary arc and colour its face black | — |
+| [893](python/problem_893.py) | Sum of minimum matchstick costs M(n) for n = 1..10^6 | 26688208 | digit costs are 6,2,5,5,4,5,6,3,7,6 for 0..9 and each operator costs 2 | — |
+| [894](python/problem_894.py) | Total area of the curvilinear triangular gaps in a spiral of circles | 0.7718678168 | write the similarity taking C_k to C_{k+1} as multiplication by s*e^{i*theta} with 0<s<1 | — |
+| [895](python/problem_895.py) | Fair and balanced three-stack coin arrangements | 670785433 | a stack is a Blue-Red Hackenbush stalk | — |
+| [896](python/problem_896.py) | 36th divisible range of length 36 | 274229635640 | a range [s, s+35] is divisible iff positions 1..36 can be matched to distinct offsets 0..35 with n / s+offset | — |
+| [897](python/problem_897.py) | Largest area of a 101-gon inside x^4 <= y <= 1, to 9 decimals | 1.599827123 | the region is convex with a flat top edge and lower boundary y=x^4 | — |
+| [898](python/problem_898.py) | Optimal guessing probability with 51 students of known lie rates | 0.9861343531 | by Bayes, the optimal guess is determined by the sign of the log-likelihood ratio sum | — |
+| [899](python/problem_899.py) | Count losing two-pile positions with piles up to 7^17 | 10784223938983273 | with piles a <= b, a move takes a stones in total and cannot empty a pile; writing y for the number taken from the b-pile (1 <= y <= a, y... | — |
+| [900](python/problem_900.py) | Sum of minimal losing offsets t(n) for n up to 2^10000, modulo a prime | 646900900 | first, the outcome of a position depends only on the number of piles p, the minimum pile m and the total T | — |
+| [901](python/problem_901.py) | Minimal expected time to find exponentially distributed groundwater by repeated drilling | 2.364497769 | For depths d_i with gaps g_i, expected cost is sum d_i exp(-d_{i-1}); stationarity gives d_{i+1}=exp(g_i) | — |
+| [902](python/problem_902.py) | Sum of lexicographic ranks of powers of a specific permutation with cycle lengths 1..m, for m=100 | 343557869 | Rank-1 is a weighted inversion count over position pairs | — |
+| [903](python/problem_903.py) | Sum over all permutations and all their powers of the lexicographic rank | 128553191 | Write rank-1 as a weighted inversion count | — |
+| [904](python/problem_904.py) | Sum over cube-root angles of perimeters of integer right triangles whose median angle is closest to the tar... | 880652522278760 | The median angle theta satisfies tan(theta)=3ab/(2c^2), so for a target angle the leg ratio is determined; with Euclid parameters p/q thi... | — |
+| [905](python/problem_905.py) | Turns until an epistemologist knows their hat number when one number is the sum of the other two | 70228218 | Let D(T) be the death round of a triple | — |
+| [906](python/problem_906.py) | Probability that three random preference orders have a Condorcet winner among n options | 0.0195868911 | By symmetry and representing preferences by independent uniform scores, integrating out one score reduces the probability to a two-dimens... | — |
+| [907](python/problem_907.py) | Number of towers using all n cups with nesting, base-to-base and rim-to-rim stacking, for n=10^7 | 196808901 | A tower is a directed Hamiltonian path on cups 1..n where adjacent cups differ by 1 (nesting, same orientation, direction forced) or 2 (b... | — |
+| [908](python/problem_908.py) | Number of clock sequences with period at most 10^4, modulo 1111211113 | 451822602 | A periodic sequence with period-block sum A and prefix-sum set P modulo A is a clock sequence iff P contains every triangular-number resi... | — |
+| [909](python/problem_909.py) | Last nine digits of a nested S/Z/A combinator expression applied to successor and zero | 399885292 | Church numerals C_m satisfy C_m(g)=g^m | — |
+| [910](python/problem_910.py) | Last nine digits of F(12,345678,9012345,678,90) for nested S/Z/A combinator expressions | 547480666 | D_i = S^i(S) has numeral-transform phi_i(m)=m^i(m+1) | — |
+| [911](python/problem_911.py) | Geometric mean of the Khinchin-type limits for scaled Fredholm-type numbers rho_n, n=0..50 | 5679.934966 | Writing 2^(m-1) <= n < 2^m and e = 2^m-n, the continued-fraction partial quotients of rho_n take only the values 1, 2^e-2, 2^e-1, 2^e and... | — |
+| [912](python/problem_912.py) | Sum of squares of indices n up to 10^16 whose n-th integer without three consecutive binary ones is odd | 674045136 | Find the bound B=s_N by binary search with an automaton count, then dynamic-program over the bits of B maintaining count, sum of ranks an... | — |
+| [913](python/problem_913.py) | Sum of minimal swap counts transforming row-major to column-major matrices of sizes n^4 by m^4, 2<=n<=m<=100 | 2101925115560555020 | The transpose permutation acts as multiplication by n modulo nm-1 (plus a fixed point), so its cycle count is 1 + sum_{d/nm-1} phi(d)/ord... | — |
+| [914](python/problem_914.py) | Largest inradius of a primitive Pythagorean triangle fitting strictly inside a circle of radius 10^18 | 414213562371805310 | With Euclid parameters p>q, the inradius is q(p-q) and the hypotenuse is p^2+q^2<2R | — |
+| [915](python/problem_915.py) | Sum over a,b<=10^8 of gcd(s(s(a)),s(s(b))) for s(1)=1, s(n+1)=(s(n)-1)^3+2, modulo 123456789 | 55601924 | Since s(m+k) is congruent to s(k) modulo s(m), gcd(s(m),s(n))=s(gcd(m,n)), so the summand depends only on d=gcd(a,b) through V_d=s(s(d)) | — |
+| [916](python/problem_916.py) | Permutations of 2n elements with longest increasing subsequence at most n+1 and longest decreasing subseque... | 877789135 | By Robinson-Schensted, the shape has at most two rows and first row at most n+1, so only shapes (n,n) and (n+1,n-1) occur; the count is t... | — |
+| [917](python/problem_917.py) | Minimum right/down path sum in a 10^7 by 10^7 additive matrix | 9986212680734636 | With M(i,j)=a(i)+b(j), restrict path turns to candidate rows and columns, namely indices where a (resp | — |
+| [918](python/problem_918.py) | Sum of a recursively defined sequence up to 10^12 | -6999033352333308 | The even/odd recurrences give S(2n)=4-a_n and S(2n+1)=4-3a_{n+1}; compute the pair (a_n, a_{n+1}) by halving n recursively | — |
+| [919](python/problem_919.py) | Sum of perimeters of fortunate triangles up to perimeter 10^7 | 134222859969633 | The orthocentre condition is equivalent to some angle having /cos/ = 1/4, i.e | — |
+| [920](python/problem_920.py) | Sum of minimal tau numbers not exceeding 10^16 | 1154027691000533893 | For each k up to the maximum divisor count below 10^16, which is 41472 (found by searching nonincreasing exponent patterns), write k as a... | — |
+| [921](python/problem_921.py) | Sum of p^5+q^5 over Fibonacci indices for a golden-ratio recurrence | 378401935 | Writing a_n = (p_n sqrt(5)+1)/q_n, one finds q_n + p_n sqrt(5) = (2+sqrt(5))^{5^n} | — |
+| [922](python/problem_922.py) | Count ordered tuples of staircases won by Right in the any-length move game | 858945298 | A staircase (a,b,k) has combinatorial-game value (b-a) plus the nimber *(k-1) (verified against brute-force play for small parameters and... | — |
+| [923](python/problem_923.py) | Count ordered tuples of staircases won by Right in the one-step move game | 740759929 | For a staircase, let alpha (resp | — |
+| [924](python/problem_924.py) | Sum of next digit permutations of a doubly exponential sequence | 811141860 | Write B(a_n) = a_n + d_n | — |
+| [925](python/problem_925.py) | Sum of next digit permutations of squares up to (10^16)^2 | 400034379 | Write B(n^2)=n^2+d(n) and split n=m*10^t with 10 not dividing m | — |
+| [926](python/problem_926.py) | Total roundness of 10,000,000! over all bases | 40410219 | Roundness in base b is the exponent of b dividing n, so summing over bases counts, for each e>=1, the integers b>=2 with b^e dividing n | — |
+| [927](python/problem_927.py) | Sum of integers dividing some term of every prime-ary tree count | 207282955 | Modulo m the count satisfies x -> 1+x^ell starting from 1, and m is good iff this hits 0 for every prime ell | — |
+| [928](python/problem_928.py) | Hands whose hand score equals their cribbage score | 81108001093 | Split the ranks into 1-6 and 7-13 and enumerate the count vector (c_r in 0..4) of each half, weighted by prod C(4,c_r) | — |
+| [929](python/problem_929.py) | Compositions of 10^5 in which every run has odd length | 57322484 | A run of value v has generating function R_v=x^v/(1-x^{2v}) | — |
+| [930](python/problem_930.py) | Sum of expected gathering times for balls on a cycle of bowls | 1.345679959251e12 | Fourier expansion of the hitting-time equation on the labelled-ball state space gives F(n,m) as a sum over frequency vectors k in Z_n^m w... | — |
+| [931](python/problem_931.py) | Sum over n<=10^12 of totient-graph weights of divisor lattices | 128856311 | If n has prime factorisation with exponents e_p, summing the edge weights over the divisor graph gives t(n) as a sum over p and 1<=e<=e_p... | — |
+| [932](python/problem_932.py) | Sum of all concatenation numbers ab = (a+b)^2 with at most 16 digits | 72673459417881349 | If b has d digits and s = a+b, then b = s(10^d-s)/(10^d-1), so 10^d-1 divides s(s-1) | — |
+| [933](python/problem_933.py) | Sum over rectangle sizes of the number of winning first paper cuts | 5707485980743099 | Grundy numbers G(w,h) stabilise in h for fixed w: writing a cut value through d_{a,b}(t)=G(a,t)^G(b,t) for a+b=w, the move set is {d(y)^d... | — |
+| [934](python/problem_934.py) | Sum of unlucky primes u(n) for n up to 10^17 | 292137809490441370 | u(n)>=K exactly when n mod p is a multiple of 7 for every prime p<K | — |
+| [935](python/problem_935.py) | Rolling Square | 759908921637225 | Put L = 1/b and look at the square when it is flush with a wall | — |
+| [936](python/problem_936.py) | Count unlabelled peerless trees (no edge joining equal degrees) up to 50 vertices | 12144907797522336 | Count parent-rooted trees by root degree and size | — |
+| [937](python/problem_937.py) | Sum of factorials lying in one part of an equiproduct partition of Z[sqrt(-2)] | 792169346 | Writing s(z)=+1 on A and -1 on B, the pair condition gives, for the prime-factor exponent vector e of z, s(e)=(-1)^(number of odd coordin... | — |
+| [938](python/problem_938.py) | Probability that black cards are the colour remaining from a deck process | 0.2928967987 | Ignoring black-black draws, which change nothing, red decreases by two with weight r-1 and black decreases by one with weight 2b | — |
+| [939](python/problem_939.py) | Count partisan Nim settings with at most 5000 stones where A wins whoever starts | 246776732 | A pile of size x is an all-small component of atomic weight x-1 (negated on B's side) | — |
+| [940](python/problem_940.py) | Sum a two-dimensional recurrence at Fibonacci indices, modulo 1123581313 | 969134784 | The defining relations imply every row satisfies x[n+2]=x[n+1]+3x[n], while the first two entries of successive rows satisfy a fixed 2x2 ... | — |
+| [941](python/problem_941.py) | de Bruijn's Combination Lock | 1068765750 | C(10,12) is the FKM concatenation of the Lyndon words whose length divides 12, in lexicographic order | — |
+| [942](python/problem_942.py) | Minimal square root of q=74207281 modulo the Mersenne prime 2^q-1 | 557539756 | Let s=2^((q+1)/2) mod p, a primitive q-th root of unity | — |
+| [943](python/problem_943.py) | Self Describing Sequences | 1038733707 | Group the runs of the sequence hierarchically: a level-1 block is a group of s runs each of length v, with run values alternating from a ... | — |
+| [944](python/problem_944.py) | Sum, over all subsets of [10^14], of the sum of element divisors, modulo 1234567891 | 1228599511 | x contributes to exactly those subsets containing x and another multiple of x, giving 2^(n-1)-2^(n-floor(n/x)) subsets | — |
+| [945](python/problem_945.py) | Count pairs a<=b<=10^7 satisfying a carryless-product XOR equation | 83357132 | In GF(2)[x] the equation forces the carryless product a*b to have only odd-degree terms | — |
+| [946](python/problem_946.py) | Sum of the first 10^8 continued-fraction coefficients of a Mobius transform of alpha | 585787007 | Gosper's algorithm maintains a 2x2 integer matrix for the transform while consuming alpha's coefficients (blocks of ones of prime length ... | — |
+| [947](python/problem_947.py) | Sum up to 10^6 of squared Fibonacci-sequence periods modulo m, modulo 999999893 | 213731313 | The period of (a,b) modulo m is its orbit size under the Fibonacci matrix | — |
+| [948](python/problem_948.py) | Count length-60 L/R words where the first player wins whichever side starts | 1033654680825334184 | Classify words by prefix/suffix balances: Left-dominant words are exactly those with every prefix having more L than R, Right-dominant wo... | — |
+| [949](python/problem_949.py) | Count word tuples for which Right wins the Left-vs-Right game | 726010935 | For a word w define left/right stops (u,d) recursively: a single letter has u=d=+1 for L and -1 for R; for longer w let a be the maximum ... | — |
+| [950](python/problem_950.py) | Pirate treasure division with bloodthirstiness, summed over crew sizes | 429162542 | Backward induction | — |
+| [951](python/problem_951.py) | Count fair starting decks of 26 red and 26 black cards | 495568995495726 | In a maximal monochromatic run of length L, let X_L be the number of extra cards removed inside the run | — |
+| [952](python/problem_952.py) | Multiplicative order of 10^9+7 modulo (10^7)!, modulo 10^9+7 | 794394453 | The order modulo n! is the lcm over prime powers q^e exactly dividing n! of the order modulo q^e | — |
+| [953](python/problem_953.py) | Sum of losing Factorisation Nim positions up to 10^14, mod 10^9+7 | 176907658 | The Nim piles are the prime factors of n with multiplicity, so n is losing iff the xor of the primes occurring to an odd power is 0 | — |
+| [954](python/problem_954.py) | Count heptaphobic numbers below 10^13 | 736463823 | Group digit positions by their weight w = 10^e mod 7 (six classes) | — |
+| [955](python/problem_955.py) | Index of the 70th triangle number in a recurrence sequence | 6795261671274 | Between triangle numbers the differences increase by 1 each step, so from a triangle number T_m the sequence runs through T_m + T_k (k = ... | — |
+| [956](python/problem_956.py) | Divisor sum of the superduperfactorial restricted by Omega(d) mod 1000 | 882086212 | In n-star, t appears with exponent (n-t+1)(n-t+2)/2, giving the prime exponents e_p | — |
+| [957](python/problem_957.py) | Maximum blue points after 16 days from 3 red and 2 blue points | 234897386493229284 | Normalise the red triangle projectively | — |
+| [958](python/problem_958.py) | Coprime m minimising subtraction-Euclid steps for n=10^12+39 | 367554579311 | d(n,m)+1 is the sum A of continued-fraction quotients of n/m, and n is the continuant of the quotient composition | — |
+| [959](python/problem_959.py) | Limiting rate of new sites visited by a two-sided frog walk | 0.857162085 | The expected increment of the visited count at step k equals, by time reversal, the probability that the walk does not return to its star... | — |
+| [960](python/problem_960.py) | Total score over all successful stone-removal sequences, n=100 | 243559751 | A successful sequence has n-1 turns; view turns as edges on the n labelled piles | — |
+| [961](python/problem_961.py) | Count first-player wins in the digit-deletion game below 10^18 | 166666666689036288 | Only the zero/nonzero pattern of the decimal expansion matters | — |
+| [962](python/problem_962.py) | Count integer triangles whose angle-bisector segment CE is integral | 7259046 | With standard sides a<=b<=c, coordinates give CE^2 = a^3 (a+b-c)(a+b+c) / (b (a+b)^2) | — |
+| [963](python/problem_963.py) | Fair settings in the ternary digit-removal game, N=10^5 | 55129975871328418 | A number on the first player's paper is a partizan game component; the second player's numbers are its mirror images, so a setting is fai... | — |
+| [964](python/problem_964.py) | Probability that random reseatings realise a one-step rotation | 4.7126135532e-29 | Each round's permutation distribution is conjugation-invariant, so it acts as a scalar on each irreducible representation of S_N, where N... | — |
+| [965](python/problem_965.py) | Expected minimum fractional part of the first N multiples of a uniform random number, for N = 10^4 | 0.0003452201133 | Between consecutive Farey fractions a/b < c/d of order N the minimum is bx - a, giving a triangular contribution 1/(2*b*d^2) | — |
+| [966](python/problem_966.py) | Sum, over integer-sided triangles of perimeter at most 200, of the largest intersection area with an equal-... | 29337152.09 | The overlap area as a function of the circle centre is log-concave (a convolution of indicators of convex sets), hence unimodal, so Nelde... | — |
+| [967](python/problem_967.py) | Count of integers up to 10^18 whose distinct prime factors not exceeding 120 sum to a multiple of 3 | 357591131712034236 | A roots-of-unity filter reduces the count to a Dirichlet convolution over squarefree 120-smooth integers: with omega a primitive cube roo... | — |
+| [968](python/problem_968.py) | Sum over 100 pseudorandom bound vectors of a weighted count of quintuples with pairwise-sum bounds | 885362394 | For fixed bounds X the sum is over integer points of a 5-dimensional polytope (v_i >= 0, v_i + v_j <= X_ij) weighted by 2^a 3^b 5^c 7^d 11^e | — |
+| [969](python/problem_969.py) | Sum of the integer coefficients in the polynomial in alpha = H(1) giving the expected kangaroo hops H(n), s... | 412543690 | Writing H(n) as a sum of Irwin-Hall probabilities and summing over the number of hops gives H(n) = sum_j (-1)^j (n-j)^j / j! * alpha^(n-j) | — |
+| [970](python/problem_970.py) | First eight non-six digits after the decimal point of the expected kangaroo hops H(10^6) | 44754029 | H(x) - 2x - 2/3 is a sum of exponentials e^(lambda x)/lambda over the nonzero roots of lambda = 1 - e^(-lambda) | — |
+| [971](python/problem_971.py) | Sum over primes p = 1 mod 5 up to 10^8 of the number of periodic points of x -> x^k + x mod p, where p = 5k... | 33626723890930 | Since k - 1 = (p - 1)/5, for x != 0 the map is x -> x(1 + omega) where omega = x^((p-1)/5) is a fifth root of unity determined by the cla... | — |
+| [972](python/problem_972.py) | Ordered triples of distinct rational points in the unit disc, with denominators at most 12, lying on a comm... | 3575508 | The Moebius map sending a point P to the origin sends geodesics through P to diameters, so two other points Q, R lie on a geodesic with P... | — |
+| [973](python/problem_973.py) | Expected total XOR score in the pile-merging game with 10^4 cards, modulo 10^9+7 | 427278142 | The score splits by bits; let A_b(n) be the expected number of rounds whose XOR has bit b set | — |
+| [974](python/problem_974.py) | The 10^16-th integer using only odd digits, each odd digit occurring an odd number of times, divisible by 105 | 13313751171933973557517973175 | Digit DP over remaining positions, parity mask of the five odd digits, and residues mod 7 and mod 3 (divisibility by 5 forces the last di... | — |
+| [975](python/problem_975.py) | Sum of total height variation along the connecting path in the cube for prime pairs between 500 and 1000 | 88597366.47748 | The path lies in rectangles formed by consecutive critical points of the two height functions H_{a,b} and H_{c,d}; inside each rectangle ... | — |
+| [976](python/problem_976.py) | Number of strip-length tuples (up to 10^7 strips, lengths up to 10^7) for which the first player wins the s... | 675608326 (unverified) | Classify strips by type: lengths 1 mod 4 are type A, lengths 3 mod 4 share one type, and each even length is its own type | — |
+| [977](python/problem_977.py) | Functions f on {1..n} with f^(x)(y)=f^(y)(x) for all x,y | 537945304 | Putting a_i=f(i), the condition with x=1 gives a_{i+1}=a_{a_i}, and this condition is also sufficient | — |
+| [978](python/problem_978.py) | Skewness of X_50 for X_0=0, X_1=1, X_t = X_{t-1} +/- /X_{t-2}/ with equal probability | 254.54470757 | E[X_t]=1 | — |
+| [979](python/problem_979.py) | Number of 20-step walks on the heptagonal tiling returning to the starting tile | 189306828278449 | Tile centres are generated in the Poincare disc by breadth-first search: neighbours of a centre z with orientation theta are the Moebius ... | — |
+| [980](python/problem_980.py) | Ordered pairs of generated length-50 blocks whose concatenation is neutral under the insert-pair / expand /... | 124999683766 | Reading x,y,z as quaternion units i,j,k, insertion and swapping flip the product's sign while expansion preserves it; tracking length and... | — |
+| [981](python/problem_981.py) | Count neutral strings with given letter counts, summed over cube counts below 88, modulo 888888883 | 794963735 | The operations give a double cover of the Klein four group (letters anticommute up to a central sign); a string is neutral iff its counts... | — |
+| [982](python/problem_982.py) | Expected payment at a Nash equilibrium of the three-dice reveal-and-choose game, to six decimal places | 4.381944 | Bob's decision depends only on the revealed pair (take the larger revealed die or the hidden one), so his optimal guarantee is a small li... | — |
+| [983](python/problem_983.py) | Minimal radius R(500) for a perfect consonant set of at least 500 circles; find R(500)^2 | 6725 (unverified: minimality not fully proved) | Write S = R^2 (unverified) | — |
+| [984](python/problem_984.py) | Count knight-connected, horse-disjoint subsets of an N x N board, f(10^18) mod 10^9+7 | 885722296 | Such a set is a lattice octagon: the cells of its bounding box cut by lower/upper bounds on r+c and r-c (the horse-blocking condition for... | — |
+| [985](python/problem_985.py) | Smallest perimeter of an integer-sided triangle whose iterated inscribed reflection triangle exists for 20 ... | 1734334 | The inscribed triangle is the orthic triangle, existing exactly for acute triangles; its angles are pi-2A, pi-2B, pi-2C, so angle deviati... | — |
+| [986](python/problem_986.py) | Sum of G(c,d) for 1 <= c,d <= 160, where G(c,d) is the maximum number of tokens that can be gathered into o... | 15418494040 | Reverse the move | — |
+| [987](python/problem_987.py) | Number of ways to choose eight disjoint straights from a 52-card deck, order irrelevant | 11044580082199135512 | Rank-by-rank DP (embedded C++): active straights are tracked by their ending rank and whether they are still monochromatic, suits are ass... | — |
+| [988](python/problem_988.py) | Sum of frog positions over all non-attacking configurations for jump lengths 19 and 53 | 2727531976556215755 | Gaps of the semigroup generated by a and b are parametrised as x = i*b - j*a with 1<=i<a and a*j<b*i; two frogs attack exactly when their... | — |
+| [989](python/problem_989.py) | Sum_{n<=10^14} F_n G(n) modulo 10^9+9, where G(n) counts roots of x^2=x+1 modulo n | 697845151 | G(n) equals the number of primitive representations n=a^2-ab-b^2 with a>=2b>0 (norm form of Z[phi]; verified against brute-force root cou... | — |
+| [990](python/problem_990.py) | Number of addition-equation strings of length at most 50, modulo 10^9+7 | 50322750 | Digit DP from least significant digit with carry: state is how many terms on each side are still open, the carry, and total length used | — |
+| [991](python/problem_991.py) | Sum of a+b+c over positive integer triples satisfying a/(b+c)+b/(c+a)+c/(a+c)=4 with a+b+c<=10^7 | 23871972654940 | With s=a+b+c, x=b+c, y=a+c the equation becomes s/x + x/y = 5 | — |
+| [992](python/problem_992.py) | Sum over s=0..4 of J(500,10^s), where J counts frog journeys with prescribed visit counts, modulo 987898789 | 568021234 | Visit counts determine the number of traversals of each edge in each direction once the finishing stone is fixed | — |
+| [993](python/problem_993.py) | Final beaver position BB(10^18) in the banana game | 1661971830985915304 | With unlimited carried bananas, let F(t) be the beaver position at the first empty-pair event with at least t bananas on the line; then B... | — |
+| [994](python/problem_994.py) | Number of triangles formed by all segments joining m points on one line to n points on a parallel line, for... | 350247268 | Triangles correspond to triples of segments pairwise intersecting and not concurrent; classifying by distinct endpoints gives a polynomia... | — |
+| [995](python/problem_995.py) | Project Euler Problem 995: A Particular Pair of Polynomials | 2.21322e536280 | For odd p put N=p-1 | — |
+| [996](python/problem_996.py) | Number F(123,4567891) of possible overtake-count tuples, modulo 1234567891 | 137726405 (unverified) | Dummy matches pad any shorter swap sequence, so count tuples c from closed adjacent-swap walks of even length <=k | — |
+| [997](python/problem_997.py) | Count compatible arrangements of indistinguishable dice in a rectangular box | 5765993594880 | The opposite-face pair on one axis must be constant throughout the box; counting those pair patterns and the sign choices satisfying chir... | — |
+| [998](python/problem_998.py) | Sum of perimeters of integer-sided triangles whose minimum bounding square has integer side at most 10^6 | 4439835458570 | For a square orientation theta, the needed side is max over the three edges e of L_e*cos(dist(theta,beta_e)), where beta_e is the edge di... | — |
+| [999](python/problem_999.py) | Find a huge term of an alternating Somos-type recurrence modulo a prime | 801096743 | Rescale to an elliptic divisibility sequence W with W0..W4 = 0,1,2,-4,-32; a_n is, up to sign, W_n divided by 2^floor(n^2/4) | — |
+| [1000](python/problem_1000.py) | Combine three subproblem values through a triple-product recurrence | 891213201 | I is obtained from the per-bit discrepancy lower bound, attained by a seeded local search; X by DP over directed edges in decreasing xor-... | — |
+| [1001](python/problem_1001.py) | Count non-crossing subsets of the given 20000 chords modulo 1003443221 | 256899492 | For a chord c let inside[c] be the number of non-crossing subsets strictly inside c | — |
+| [1002](python/problem_1002.py) | Maximise above connections in a bipartite-connectable array of 80000 pairs | 55047 | Two chords drawn on the same side intersect exactly when the chords cross, so a valid drawing is a proper 2-colouring of the crossing graph | — |
+| [1003](python/problem_1003.py) | Sum of sad integers whose singletons lie below position 80 | 16561580535729 | Write a_i for the stones at position i, t_i = floor(a_i/2), s_i = a_i mod 2 and u_i = t_i - t_{i-1} (t_{-1}=0) | — |
+| [1004](python/problem_1004.py) | Balanced Integer | 452448508 | RSK correspondence, hook-content/hook-length shape sums (Balanced Integer) | — |
+| [1005](python/problem_1005.py) | Last nine digits of the product of the median prime list for 2026 | 826079755 | Lists are subsets of primes summing to the target, in lexicographic order | — |
+| [1006](python/problem_1006.py) | Fibonacci Subwords | 62418970 | Fibonacci-word factor positions, interval block statistics (Fibonacci Subwords) | — |
+| [1007](python/problem_1007.py) | Alternating Difference | 420800483 | algebraic generating function, symbolically verified ODE recurrence (Alternating Difference) | — |
+| [1008](python/problem_1008.py) | UNSOLVED | UNSOLVED (candidate 282031486, unverified) | statement could not be retrieved; placeholder only | — |
+| [1009](python/problem_1009.py) | A Change of Base | 1664711380364301731 | see docstring | — |
+| [1010](python/problem_1010.py) | Project Euler 1010 | 892087998 | beta numbers, Gaussian-binomial subset counts (parameters 150,300) | — |
+| [1011](python/problem_1011.py) | Modified Euclidean Algorithm; find E(3000000) | 6750031298491815420 | f is symmetric | — |
+| [1012](python/problem_1012.py) | Rock Paper Scissors; find S(10^5) to ten decimal places | 75.0073936754 | For a candidate equilibrium whose support is an interval [L,U] of odd length 2k+1 ending at U=n or U=n-1, write f_i for the expected payo... | — |
+| [1013](python/problem_1013.py) | Sum of numbers below 10^15 with 25 divisors whose divisor sum is divisible by 25 | 6991971159155793 | Exactly 25 divisors means the exponent pattern is 24 or 4+4, so n = p^24 or n = (pq)^4 with distinct primes p<q and pq < 10^(15/4) | — |
+| [1014](python/problem_1014.py) | Find the block containing CGJLV in the Steiner system S(5,8,24) | CFGJLMVW | The weight-8 words of the extended binary Golay code (built from the cyclic generator polynomial x^11+x^9+x^7+x^6+x^5+x+1 plus a parity b... | — |
+| [1015](python/problem_1015.py) | Last nine digits of f(1000), the number of fair Partisan Kayles arrangements | 706564640 (conflict resolved in favour: stable L=6,7,8; other team 713895400) | Let d = (#blue)-(#red) over all segments | — |
+| [1016](python/problem_1016.py) | T(123456789) modulo 1234567891 for squareful matrices | 614306215 | Building a squareful matrix square by square, the endpoint of the path is always a corner, and each expansion adds an L-shaped border tra... | — |
+| [1017](python/problem_1017.py) | XOR of b_n-1 over complementary sequences with b_n <= 10^18 | 548586956071686089 | Write b_n = 4n + d_n | — |
+| [1018](python/problem_1018.py) | Project Euler Problem 1018: Hex | 838306569 | A game is determined by the winner's stone set W, the final stone x in W, the loser's stone set, and the orders in which the non-final st... | — |
+| [1019](python/problem_1019.py) | Number of skeletons of the regular dodecahedron up to rotation | 2423212 | Burnside's lemma over the 60 rotations | — |
+| [1020](python/problem_1020.py) | Sum of F_{k+s(k)} for k up to 10^18 modulo 10^9+7 | 84327162 | For a block of 2^m consecutive k with the same higher bits, only the two sums of F_{k+s(k)} and F_{k+s(k)+1} over the block are needed, b... | — |
+| [1021](python/problem_1021.py) | Sum of distinct integer values of 40320*n/f(n) | 40883985436 | f is multiplicative; for a prime power p^e its local factor is p-2 if e=1 and p^(e-2)(p-1)^2 if e>=2 | — |
+| [1022](python/problem_1022.py) | Count Silver tuples of lengths 2..25 | 674 | Separate the entries equal to 1 from the t entries x_i >= 2 | — |
+| [1023](python/problem_1023.py) | Number of commuting tuples (s_1,...,s_8) with s_i^i = id on 10^6 points, modulo 10^9+7 | 953974477 | The tuple is an action of G = C_1 x  | — |
+| [1024](python/problem_1024.py) | Tip the Scales | 198451389 | record stones, Stirling numbers of first kind via power sums (Tip the Scales) | — |
